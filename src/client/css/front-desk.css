@@ -1,0 +1,388 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:900i');
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    background-color: #161616;
+}
+
+.background-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../img/racetrack.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    -webkit-filter: blur(50px);
+    -moz-filter: blur(5px);
+    -o-filter: blur(5px);
+    -ms-filter: blur(5px);
+    filter: blur(5px);
+}
+
+.content-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    max-width: 1200px;
+    margin: 20px;
+}
+
+.upcoming-races {
+    position: relative;
+    color: white;
+    background-color: #161616;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.upcoming-races h2 {
+    margin-top: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.race {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: 20px;
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: box-shadow 0.3s;
+}
+
+.race.edit-mode {
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.delete-race-button {
+    display: none;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.race.edit-mode:hover .delete-race-button {
+    display: block;
+}
+
+.delete-race-button:hover {
+    background-color: #ff1a1a;
+}
+
+.race-info {
+    margin-bottom: 10px;
+}
+
+.race-info strong {
+    display: block;
+    font-size: 1.2em;
+}
+
+.race-info small {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.race-details {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.car-number {
+    width: 50px;
+    height: 30px;
+    background-color: #007bff;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    margin-right: 10px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.driver-name {
+    font-size: 1em;
+    background-color: #f0f0f0;
+    padding: 5px 10px;
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+.upcoming-races .edit-mode {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #161616;
+    color: rgb(255, 255, 255);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+/* Big Button --------------------------------------------------------------------------------------------------- Big Button */
+.big-button {
+    width: 48%;
+    padding: 20px;
+    background-size: cover;
+    background-position: center;
+    color: rgb(255, 255, 255);
+    background-color: #161616;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-family: 'Poppins', sans-serif;
+}
+
+.big-button:hover {
+    opacity: 0.8;
+}
+
+/* Back to Login Button ---------------------------------------------------------------------------------- Back to Login Button */
+.wrapper {
+    display: flex;
+    position: absolute;
+    z-index: 9999;
+    top: 20px;
+    right: 20px;
+  }
+  
+  .cta {
+      display: flex;
+      padding: 6px 27px;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 24px;
+      color: white;
+      background: #161616;
+      transition: 1s;
+      box-shadow: 6px 6px 0 black;
+      transform: skewX(-15deg);
+  }
+  
+  .cta:focus {
+     outline: none; 
+  }
+  
+  .cta:hover {
+      transition: 0.5s;
+      box-shadow: 10px 10px 0 #D36D6B;
+  }
+  
+  .cta span:nth-child(2) {
+      transition: 0.5s;
+      margin-right: 0px;
+  }
+  
+  .cta:hover  span:nth-child(2) {
+      transition: 0.5s;
+      margin-right: 45px;
+  }
+  
+    span {
+      transform: skewX(15deg) 
+    }
+  
+    span:nth-child(2) {
+      width: 12px;
+      margin-left: 18px;
+      position: relative;
+      top: 12%;
+    }
+    
+  /**************SVG****************/
+  
+  path.one {
+      transition: 0.4s;
+      transform: translateX(-60%);
+  }
+  
+  path.two {
+    transition: 0.5s;
+    transform: translateX(-30%);
+}
+
+.cta:hover path.three {
+    animation: color_anim 1s infinite 0.2s;
+}
+
+.cta:hover path.one {
+    transform: translateX(0%);
+    animation: color_anim 1s infinite 0.6s;
+}
+
+.cta:hover path.two {
+    transform: translateX(0%);
+    animation: color_anim 1s infinite 0.4s;
+}
+
+/* SVG animations */
+
+@keyframes color_anim {
+    0% {
+        fill: white;
+    }
+    50% {
+        fill: #D36D6B;
+    }
+    100% {
+        fill: white;
+    }
+}
+
+/* Modal styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 3;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4); /* Black with opacity */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+}
+
+.driver-input {
+    margin-bottom: 10px;
+}
+
+#driver-list {
+    margin-top: 20px;
+}
+
+.driver-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.driver-item input {
+    margin-right: 10px;
+    flex-grow: 1;
+}
+
+.remove-driver-button {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.remove-driver-button:hover {
+    background-color: #ff1a1a;
+}
+
+.glow-on-hover {
+    position: relative;
+    padding: 10px 20px;
+    color: #fff;
+    background: #111;
+    cursor: pointer;
+    z-index: 2;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.glow-on-hover:before {
+    content: '';
+    background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    animation: glowing 20s linear infinite;
+    opacity: 0;
+    transition: opacity .3s ease-in-out;
+    border-radius: 10px;
+}
+
+.glow-on-hover:active {
+    color: #000
+}
+
+.glow-on-hover:active:after {
+    background: transparent;
+}
+
+.glow-on-hover:hover:before {
+    opacity: 1;
+}
+
+.glow-on-hover:after {
+    z-index: -1;
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    left: 0;
+    top: 0;
+    border-radius: 10px;
+}
+
+@keyframes glowing {
+    0% { background-position: 0 0; }
+    50% { background-position: 400% 0; }
+    100% { background-position: 0 0; }
+}
