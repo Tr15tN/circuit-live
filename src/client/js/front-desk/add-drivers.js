@@ -18,7 +18,7 @@ function updateDriverList() {
     const driverListContainer = document.getElementById('driver-list');
     driverListContainer.innerHTML = driversList.map((driver, index) => `
         <div class="driver-item">
-            <input type="text" value="${driver}" onchange="editDriverName(${index}, this.value)">
+            <input class="input-field" type="text" value="${driver}" onchange="editDriverName(${index}, this.value)">
             <button class="remove-driver-button" onclick="removeDriver(${index})">Remove</button>
         </div>
     `).join('');
