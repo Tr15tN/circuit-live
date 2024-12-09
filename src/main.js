@@ -33,14 +33,14 @@ const STATIC_PATH = path.join(process.cwd(), "./src/client");
 const toBool = [() => true, () => false];
 
 const prepareFile = async (url) => {
-  console.log(url)
+  console.log(url);
   const paths = [STATIC_PATH, url];
   if (!url.includes(".")) paths[paths.length-1]+=".html"
   const filePath = path.join(...paths);
   const pathTraversal = !filePath.startsWith(STATIC_PATH);
   const exists = await fs.promises.access(filePath).then(...toBool);
   const found = !pathTraversal && exists;
-  const streamPath = found ? filePath : STATIC_PATH + "/404.html";
+  const streamPath = found ? filePath : path.join(STATIC_PATH, "404.html");
   const ext = path.extname(streamPath).substring(1).toLowerCase();
   const stream = fs.createReadStream(streamPath);
   return { found, ext, stream };
@@ -63,7 +63,10 @@ console.log(`Server running at http://127.0.0.1:${PORT}/`);
 const io = new Server(server)
 io.on("connection", function(socket) {
   socket.on("login", function(message) {
-    console.log("logged in")
     console.log(message)
   })
+  console.log("test");
+  console.log(receptionist_key);
+  console.log(observer_key);
+  console.log(safety_key);
 })

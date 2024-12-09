@@ -1,42 +1,66 @@
 const socket = io();
+
 function maskInput(inputElement) {
+    let actualInput = '';
+
     const mask = () => {
-        const currentValue = inputElement.value;
-        const maskedValue = currentValue.replace(/[^*]/g, '*');
-        inputElement.value = maskedValue;
+        inputElement.value = actualInput.replace(/./g, '*');
     };
 
-    inputElement.addEventListener('keyup', function(event) {
-        const currentValue = inputElement.value;
-        const lastChar = currentValue.slice(-1);
-        if (/^[a-z0-9]$/.test(lastChar)) {
-            setTimeout(() => {
-                mask();
-            }, 50);
-        }
-    });
+    inputElement.addEventListener('input', function(event) {
+        const inputValue = inputElement.value;
+        const newChar = inputValue.slice(-1);
 
-    inputElement.addEventListener('input', function() {
-        setTimeout(() => {
+        if (/^[a-z0-9]$/i.test(newChar)) {
+            actualInput += newChar;
             mask();
-        }, 50);
+        }
+        console.log(actualInput);
     });
 
-    // Kui enter siis viib front deski. Peab muutma mis key sisse pannakse siis viib sinna kuhu vaja
     inputElement.addEventListener('keydown', function(event) {
-        if (event.key === 'Enter') {
-            socket.emit('login', `LoggedIn: ${inputElement.value}`);
-
-            navigateToFrontDesk();
+        if (event.key === 'Backspace') {
+            actualInput = actualInput.slice(0, -1);
+            mask();
+            event.preventDefault();
+        } else if (event.key === 'Enter') {
+            login(inputElement, buttonElement);
         }
     });
-
-    function navigateToFrontDesk() {
-        window.location.href = 'front-desk.html';
-    }
 }
 
 // Preload image That doesnt work
 const preloadImage = new Image();
 preloadImage.src = '/img/racetrack.jpg';
+
+function login(inputElement, buttonElement) {
+    buttonElement.addEventListener('click', function() {
+        const key = inputElement.value;
+        socket.emit('login', { key });
+        socket.once('login response', function(response) {
+            if (response.success) {
+                if (!response.name) {
+                    alert('Invalid key.');
+                    return;
+                }
+                switch(response.name) {
+                    case 'reception':
+                        window.location.href = 'front-desk.html';
+                        break;
+                    case 'observer':
+                        window.location.href = 'observer.html';
+                        break;
+                    case 'safety':
+                        window.location.href = 'safety.html';
+                        break;
+                    default:
+                        window.location.href = 'guest.html';
+                        break;
+                }
+            } else {
+                alert('Invalid key.');
+            }
+        });
+    });
+}
 
