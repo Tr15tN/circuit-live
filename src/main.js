@@ -2,6 +2,8 @@ import * as fs from "node:fs";
 import * as http from "node:http";
 import * as path from "node:path";
 import { Server } from "socket.io"
+import { v7 as uuidv7 } from 'uuid';
+
 
 let any_key_undefined = false
 function is_undefined(key){ console.log(`${key} not defined`); any_key_undefined = true }
@@ -10,16 +12,14 @@ let observer_key     = process.env.observer_key     || is_undefined("observer_ke
 let safety_key       = process.env.safety_key       || is_undefined("safety_key")
 if (any_key_undefined) process.exit()
 
-//const developer_mode = process.env.DEV !== undefined
-
 // modified from
 // https://developer.mozilla.org/en-US/docs/Learn/Server-side/Node_server_without_framework
 const PORT = 8000;
 
 const MIME_TYPES = {
   default: "application/octet-stream",
-  html: "text/html; charset=UTF-8",
-  js: "application/javascript",
+  html:"text/html; charset=UTF-8",
+  js:  "application/javascript",
   css: "text/css",
   png: "image/png",
   jpg: "image/jpg",
@@ -33,9 +33,8 @@ const STATIC_PATH = path.join(process.cwd(), "./src/client");
 const toBool = [() => true, () => false];
 
 const prepareFile = async (url) => {
-  console.log(url);
+  if (!url.includes(".")) url += ".html"
   const paths = [STATIC_PATH, url];
-  if (!url.includes(".")) paths[paths.length-1]+=".html"
   const filePath = path.join(...paths);
   const pathTraversal = !filePath.startsWith(STATIC_PATH);
   const exists = await fs.promises.access(filePath).then(...toBool);
@@ -46,27 +45,46 @@ const prepareFile = async (url) => {
   return { found, ext, stream };
 };
 
-const server = http
-  .createServer(async (req, res) => {
-    const file = await prepareFile(req.url);
-    const statusCode = file.found ? 200 : 404;
-    const mimeType = MIME_TYPES[file.ext] || MIME_TYPES.default;
-    res.writeHead(statusCode, { "Content-Type": mimeType });
-    file.stream.pipe(res);
-    console.log(`-----\n${req.method} ${req.url} ${statusCode}`);
+const server = http.createServer(async (req, res) => {
+  console.log(req.headers.cookie)
+  const file = await prepareFile(req.url);
+  const statusCode = file.found ? 200 : 404;
+  const mimeType = MIME_TYPES[file.ext] || MIME_TYPES.default;
+  res.writeHead(statusCode, { "Content-Type": mimeType });
+  file.stream.pipe(res);
+  console.log(`-----\n${req.method} ${req.url} ${statusCode}`);
   })
-  .listen(PORT);
+server.listen(PORT);
 
 console.log(`Server running at http://127.0.0.1:${PORT}/`);
 
+let sessions = {
+  reception: [],
+  observer: [],
+  safety: []
+}
 
 const io = new Server(server)
 io.on("connection", function(socket) {
-  socket.on("login", function(message) {
-    console.log(message)
+  socket.on("login", function(key) {
+    let id = uuidv7()
+    switch (key) {
+    case receptionist_key:
+      sessions.reception.push(id)
+      socket.emit("login response", {name: "reception", id: id})
+    case observer_key:
+      sessions.observer.push(id)
+      socket.emit("login response", {name: "observer", id: id})
+    case safety_key:
+      sessions.safety.push(id)
+      socket.emit("login response", {name: "safety", id: id})
+    default:
+      setTimeout(function() {
+	socket.emit("login response", {})
+      }, 500)
+    }
   })
-  console.log("test");
-  console.log(receptionist_key);
-  console.log(observer_key);
-  console.log(safety_key);
+  socket.on("logout", function(session) {
+    sessions[session.name].remove(session.id)
+  })
 })
