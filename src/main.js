@@ -35,8 +35,7 @@ const toBool = [() => true, () => false];
 const prepareFile = async (url) => {
   console.log(url)
   const paths = [STATIC_PATH, url];
-  if (url.endsWith("/")) paths.push("index");
-  if (!url.endsWith(".html")) paths[paths.length-1]+=".html"
+  if (!url.includes(".")) paths[paths.length-1]+=".html"
   const filePath = path.join(...paths);
   const pathTraversal = !filePath.startsWith(STATIC_PATH);
   const exists = await fs.promises.access(filePath).then(...toBool);
@@ -60,7 +59,11 @@ const server = http
 
 console.log(`Server running at http://127.0.0.1:${PORT}/`);
 
+
 const io = new Server(server)
 io.on("connection", function(socket) {
-  console.log("test")
+  socket.on("login", function(message) {
+    console.log("logged in")
+    console.log(message)
+  })
 })
