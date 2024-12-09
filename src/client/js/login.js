@@ -15,7 +15,6 @@ function maskInput(inputElement) {
             actualInput += newChar;
             mask();
         }
-        console.log(actualInput);
     });
 
     inputElement.addEventListener('keydown', function(event) {
@@ -24,7 +23,8 @@ function maskInput(inputElement) {
             mask();
             event.preventDefault();
         } else if (event.key === 'Enter') {
-            login(inputElement, buttonElement);
+            console.log("Enter key pressed");
+            login(inputElement);
         }
     });
 }
@@ -34,17 +34,20 @@ const preloadImage = new Image();
 preloadImage.src = '/img/racetrack.jpg';
 
 function login(inputElement, buttonElement) {
+    console.log("login function called");
     buttonElement.addEventListener('click', function() {
         const key = inputElement.value;
         socket.emit('login', { key });
+        console.log(key);
         socket.once('login response', function(response) {
             if (response.success) {
                 if (!response.name) {
                     alert('Invalid key.');
                     return;
                 }
+                localStorage.setItem('uuid', response.id);
                 switch(response.name) {
-                    case 'reception':
+                    case 'reception':                        
                         window.location.href = 'front-desk.html';
                         break;
                     case 'observer':
