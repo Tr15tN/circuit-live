@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css?family=Poppins:900i');
+@import url('https://fonts.googleapis.com/css?family=Poppins:900');
+@import url('https://fonts.googleapis.com/css?family=Poppins:300');
 
 body {
     margin: 0;
@@ -59,6 +61,8 @@ body {
 .upcoming-races h2 {
     margin-top: 0;
     font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    font-style: italic;
 }
 
 .race {
@@ -66,7 +70,7 @@ body {
     flex-direction: column;
     align-items: flex-start;
     margin-right: 20px;
-    background-color: #f9f9f9;
+    background-color: #252525;
     padding: 10px;
     border-radius: 8px;
     box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
@@ -101,22 +105,35 @@ body {
 
 .race-info {
     margin-bottom: 10px;
+    background-color: #252525;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
 }
 
 .race-info strong {
     display: block;
     font-size: 1.2em;
+    color: #ffffff;
+    background-color: #252525;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
 }
 
 .race-info small {
     font-size: 0.9em;
-    color: #666;
+    color: #ffffff;
+    background-color: #252525;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
 }
 
 .race-details {
+    background-color: #252525;
     display: flex;
     align-items: center;
     margin-bottom: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
 }
 
 .car-number {
@@ -156,6 +173,8 @@ body {
     justify-content: space-between;
     gap: 20px;
     font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    font-style: italic;
 }
 /* Big Button --------------------------------------------------------------------------------------------------- Big Button */
 .big-button {
@@ -176,10 +195,12 @@ body {
     justify-content: center;
     position: relative;
     font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    font-style: normal;
 }
 
 .big-button:hover {
-    opacity: 0.8;
+    opacity: 0.9;
 }
 
 /* Back to Login Button ---------------------------------------------------------------------------------- Back to Login Button */
@@ -196,6 +217,8 @@ body {
       padding: 6px 27px;
       text-decoration: none;
       font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-style: italic;
       font-size: 24px;
       color: white;
       background: #161616;
@@ -288,17 +311,28 @@ body {
 }
 
 .modal-content {
-    background-color: #fefefe;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    background-color: #000000;
     margin: 15% auto;
     padding: 20px;
-    border: 1px solid #888;
+    border: 1px solid #5252527a;
     width: 80%;
     max-width: 500px;
     border-radius: 8px;
 }
 
 .driver-input {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    background-color: #252525;
     margin-bottom: 10px;
+    border-radius: 8px;
+    border: none;
+    padding: 10px 10px 10px 10px;
 }
 
 #driver-list {
@@ -320,9 +354,10 @@ body {
     background-color: #ff4d4d;
     color: white;
     border: none;
-    border-radius: 4px;
     cursor: pointer;
-    padding: 5px 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    padding: 10px;
 }
 
 .remove-driver-button:hover {
@@ -338,6 +373,8 @@ body {
     z-index: 2;
     border-radius: 10px;
     font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    font-style: italic;
 }
 
 .glow-on-hover:before {
@@ -385,4 +422,15 @@ body {
     0% { background-position: 0 0; }
     50% { background-position: 400% 0; }
     100% { background-position: 0 0; }
+}
+
+.input-field {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    background-color: #252525;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #5252527a;
+    padding: 10px;
 }

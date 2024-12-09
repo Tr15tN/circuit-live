@@ -40,21 +40,21 @@
         <div class="modal-content">
             <h2>New Session</h2>
             <label for="race-time">Race Time:</label>
-            <input type="datetime-local" id="race-time" name="race-time">
+            <input class="input-field" type="time" id="race-time" name="race-time">
             <div id="drivers-container">
                 <div class="driver-input">
                     <label for="driver-name-1">Driver Name:</label>
-                    <select id="driver-name-1" name="driver-name-1">
+                    <select class="input-field" id="driver-name-1" name="driver-name-1">
                         <!-- Options will be populated dynamically -->
                     </select>
                     <label for="car-number-1">Car Number:</label>
-                    <input type="number" id="car-number-1" name="car-number-1" min="1" max="8" placeholder="1-8">
+                    <input class="input-field" type="number" id="car-number-1" name="car-number-1" min="1" max="8" placeholder="1-8">
                 </div>
             </div>
-            <button onclick="addDriverInput()">Add Driver</button>
-            <button onclick="removeDriverInput()">Remove Last Driver</button>
-            <button onclick="saveSession()">Save Session</button>
-            <button onclick="cancelSession()">Cancel</button>
+            <button class="glow-on-hover" onclick="addDriverInput()">Add Driver</button>
+            <button class="glow-on-hover" onclick="removeDriverInput()">Remove Last Driver</button>
+            <button class="glow-on-hover" onclick="saveSession()">Save Session</button>
+            <button class="glow-on-hover" onclick="cancelSession()">Cancel</button>
         </div>
     </div>
 
@@ -62,13 +62,13 @@
     <div id="add-driver-modal" class="modal">
         <div class="modal-content">
             <h2>Add New Driver</h2>
-            <input type="text" id="new-driver-name" placeholder="Enter driver name">
-            <button onclick="addDriver()">Add Driver</button>
+            <input class="input-field" type="text" id="new-driver-name" placeholder="Enter driver name">
+            <button class="glow-on-hover" onclick="addDriver()">Add Driver</button>
             <div id="driver-list">
                 <!-- Existing drivers will be listed here -->
             </div>
-            <button onclick="saveDrivers()">Save Drivers</button>
-            <button onclick="cancelAddDriver()">Cancel</button>
+            <button class="glow-on-hover" onclick="saveDrivers()">Save Drivers</button>
+            <button class="glow-on-hover" onclick="cancelAddDriver()">Cancel</button>
         </div>
     </div>
 

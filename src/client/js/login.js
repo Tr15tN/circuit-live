@@ -1,42 +1,14 @@
 const socket = io();
 
-function maskInput(inputElement) {
-    let actualInput = '';
-
-    const mask = () => {
-        inputElement.value = actualInput.replace(/./g, '*');
-    };
-
-    inputElement.addEventListener('input', function(event) {
-        const inputValue = inputElement.value;
-        const newChar = inputValue.slice(-1);
-
-        if (/^[a-z0-9]$/i.test(newChar)) {
-            actualInput += newChar;
-            mask();
-        }
-    });
-
-    inputElement.addEventListener('keydown', function(event) {
-        if (event.key === 'Backspace') {
-            actualInput = actualInput.slice(0, -1);
-            mask();
-            event.preventDefault();
-        } else if (event.key === 'Enter') {
-            console.log("Enter key pressed");
-            login(inputElement);
-        }
-    });
-}
+let actualInput = '';
 
 // Preload image That doesnt work
 const preloadImage = new Image();
 preloadImage.src = '/img/racetrack.jpg';
 
-function login(inputElement, buttonElement) {
+function login(actualInput) {
     console.log("login function called");
-    buttonElement.addEventListener('click', function() {
-        const key = inputElement.value;
+        const key = actualInput;
         socket.emit('login', { key });
         console.log(key);
         socket.once('login response', function(response) {
@@ -45,7 +17,7 @@ function login(inputElement, buttonElement) {
                     alert('Invalid key.');
                     return;
                 }
-                localStorage.setItem('uuid', response.id);
+                document.cookie = response;
                 switch(response.name) {
                     case 'reception':                        
                         window.location.href = 'front-desk.html';
@@ -64,6 +36,6 @@ function login(inputElement, buttonElement) {
                 alert('Invalid key.');
             }
         });
-    });
-}
+    };
+
 
