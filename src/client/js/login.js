@@ -33,9 +33,8 @@ function maskInput(inputElement) {
 const preloadImage = new Image();
 preloadImage.src = '/img/racetrack.jpg';
 
-function login(inputElement, buttonElement) {
+function login(inputElement) {
     console.log("login function called");
-    buttonElement.addEventListener('click', function() {
         const key = inputElement.value;
         socket.emit('login', { key });
         console.log(key);
@@ -45,7 +44,7 @@ function login(inputElement, buttonElement) {
                     alert('Invalid key.');
                     return;
                 }
-                localStorage.setItem('uuid', response.id);
+                localStorage.setItem('session', response);
                 switch(response.name) {
                     case 'reception':                        
                         window.location.href = 'front-desk.html';
@@ -64,6 +63,6 @@ function login(inputElement, buttonElement) {
                 alert('Invalid key.');
             }
         });
-    });
-}
+    };
+
 
