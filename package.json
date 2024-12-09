@@ -15,6 +15,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "racetrack": "file:",
     "socket.io": "^4.8.1"
   }
 }
