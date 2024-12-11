@@ -70,3 +70,11 @@ io.on("connection", function(socket) {
   console.log(observer_key);
   console.log(safety_key);
 })
+
+io.on('connection', (socket) => {
+    // Listen for the 'flag-change' event from any client
+    socket.on('flag-change', (data) => {
+        // Broadcast the 'flag-change' event to all connected clients
+        io.emit('flag-change', data);
+    });
+});
