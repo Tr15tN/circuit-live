@@ -14,9 +14,10 @@ function addDriverInput() {
     newDriverInput.className = 'driver-input';
     newDriverInput.innerHTML = `
         <label for="driver-name-${driverCount}">Driver Name:</label>
-            <select class="input-field" id="driver-name-${driverCount}" name="driver-name-${driverCount}">
-                ${driversList.map(driver => `<option value="${driver}">${driver}</option>`).join('')}
-            </select>
+        <select class="input-field" id="driver-name-${driverCount}" name="driver-name-${driverCount}">
+            <option value="" disabled selected>Select a driver</option>
+            ${driversList.map(driver => `<option value="${driver}">${driver}</option>`).join('')}
+        </select>
         <label for="car-number-${driverCount}">Car Number:</label>
         <input class="input-field" type="number" id="car-number-${driverCount}" name="car-number-${driverCount}" min="1" max="8" placeholder="1-8">
     `;
