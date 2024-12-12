@@ -68,9 +68,9 @@ Below is a detailed breakdown of tasks for three developers. We have two Backend
   
 - [ ] `/race-control` (Safety Official):
   - UI to select a session and start the race.
-  - Buttons to change race mode (Safe, Hazard, Danger, Finish).
+  - Buttons to change race mode (Safe, Hazard, Danger, Finish). 
   - End session button once cars are back in pit lane.
-  - Prompt for `safety_key`.
+  - Prompt for `safety_key`. Done
   
 - [ ] `/lap-line-tracker` (Lap-line Observer):
   - Display large, easily tappable buttons for each car.
@@ -95,9 +95,9 @@ Below is a detailed breakdown of tasks for three developers. We have two Backend
   - Show a large, clear countdown timer and current race mode.
   - Full-screen mode toggle.
   
-- [ ] `/race-flags` (Race Drivers):
+- [x] `/race-flags` (Race Drivers):
   - Display a full-screen flag screen (green, yellow, red, checkered).
-  - Full-screen mode toggle.
+  - Full-screen mode toggle. / no need for this since f11 exists
 
 **Real-time Integration**  
 - [ ] Connect all frontends to the server via Socket.IO.

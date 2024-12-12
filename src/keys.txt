@@ -1,0 +1,4 @@
+set observer_key=1
+set receptionist_key=2
+set safety_key=3
+src\main.js

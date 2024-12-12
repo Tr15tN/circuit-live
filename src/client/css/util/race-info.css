@@ -1,0 +1,71 @@
+.race {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: 20px;
+    background-color: #252525;
+    padding: 10px 10px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: box-shadow 0.3s;
+}
+.race-info {
+    margin-bottom: 10px;
+    background-color: #252525;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+}
+.race-info strong {
+    display: block;
+    font-size: 1.2em;
+    color: #ffffff;
+    background-color: #252525;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+}
+.race-info small {
+    font-size: 0.9em;
+    color: #ffffff;
+    background-color: #252525;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+}
+.race-details {
+    background-color: #252525;
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+}
+.car-number {
+    width: 50px;
+    height: 30px;
+    background-color: #D36D6B;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    margin-right: 10px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+.driver-name {
+    font-size: 1em;
+    background-color: #575757;
+    padding: 5px 10px;
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+.lap-time {
+    font-size: 0.8em;
+    color: #ffffff;
+    background-color: #575757;
+    padding: 7px 10px;
+    margin-left: 10px;
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+}
