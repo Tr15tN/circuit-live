@@ -27,7 +27,7 @@ h1 {
     margin-bottom: 20px;
 }
 
-.login-input {
+#login-input {
     width: 92%;
     padding: 10px;
     margin-bottom: 10px;
@@ -42,7 +42,7 @@ h1 {
     justify-content: center;
   }
   
-  .cta {
+  #login-button {
       display: flex;
       padding: 10px 45px;
       text-decoration: none;
@@ -55,21 +55,21 @@ h1 {
       transform: skewX(-15deg);
   }
   
-  .cta:focus {
+  #login-button:focus {
      outline: none; 
   }
   
-  .cta:hover {
+  #login-button:hover {
       transition: 0.5s;
       box-shadow: 10px 10px 0 #D36D6B;
   }
   
-  .cta span:nth-child(2) {
+  #login-button span:nth-child(2) {
       transition: 0.5s;
       margin-right: 0px;
   }
   
-  .cta:hover  span:nth-child(2) {
+  #login-button:hover  span:nth-child(2) {
       transition: 0.5s;
       margin-right: 45px;
   }
@@ -97,16 +97,16 @@ h1 {
     transform: translateX(-30%);
 }
 
-.cta:hover path.three {
+#login-button:hover path.three {
     animation: color_anim 1s infinite 0.2s;
 }
 
-.cta:hover path.one {
+#login-button:hover path.one {
     transform: translateX(0%);
     animation: color_anim 1s infinite 0.6s;
 }
 
-.cta:hover path.two {
+#login-button:hover path.two {
     transform: translateX(0%);
     animation: color_anim 1s infinite 0.4s;
 }

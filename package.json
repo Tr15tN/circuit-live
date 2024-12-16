@@ -4,7 +4,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/main.js",
-    "dev": "DEV=true receptionist_key=receptionist observer_key=observer safety_key=safety node src/main.js"
+    "dev": "DEV=true receptionist_key=\"receptionist\" observer_key=observer safety_key=safety node src/main.js"
   },
   "repository": {
     "type": "git",

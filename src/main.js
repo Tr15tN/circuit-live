@@ -46,7 +46,6 @@ const prepareFile = async (url) => {
 };
 
 const server = http.createServer(async (req, res) => {
-  console.log(req.headers.cookie)
   const file = await prepareFile(req.url);
   const statusCode = file.found ? 200 : 404;
   const mimeType = MIME_TYPES[file.ext] || MIME_TYPES.default;
@@ -68,7 +67,7 @@ const io = new Server(server)
 io.on("connection", function(socket) {
   socket.on("login", function(key) {
     let id = uuidv7()
-    switch (key) {
+    switch (String(key)) {
     case receptionist_key:
       sessions.reception.push(id)
       socket.emit("login response", {name: "reception", id: id})
