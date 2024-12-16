@@ -15,7 +15,8 @@
   "description": "",
   "dependencies": {
     "racetrack": "file:",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.1",
+    "uuid": "^11.0.3"
   },
   "type": "module"
 }
