@@ -29,7 +29,7 @@ function login(key) {
 	window.location.href = 'observer';
 	break;
       case 'safety':
-	window.location.href = 'safety';
+	window.location.href = 'race-control';
 	break;
     }
   });
