@@ -7,9 +7,9 @@ Below is a detailed breakdown of tasks for three developers. We have two Backend
 ## Developer 1 (Backend Focus)
 
 **Environment & Startup**  
-- [ ] Check that environment variables for keys (`receptionist_key`, `observer_key`, `safety_key`) are set before server start; if not, fail with a clear error message.  
+- [x] Check that environment variables for keys (`receptionist_key`, `observer_key`, `safety_key`) are set before server start; if not, fail with a clear error message.  
 - [ ] Implement `npm start` for production mode (10-minute races) and `npm run dev` for development mode (1-minute races).  
-- [ ] Set up a Node.js server with Express and Socket.IO integration.  
+- [x] Set up a Node.js server with Express and Socket.IO integration.  
 - [ ] Implement basic error handling and logging for server operations.
 
 **Data Models & Persistence**  
@@ -72,7 +72,7 @@ Below is a detailed breakdown of tasks for three developers. We have two Backend
   - End session button once cars are back in pit lane.
   - Prompt for `safety_key`. Done
   
-- [ ] `/lap-line-tracker` (Lap-line Observer):
+- [x] `/lap-line-tracker` (Lap-line Observer):
   - Display large, easily tappable buttons for each car.
   - On button press, send lap crossing event.
   - Show “Race Ended” message once the race is finished.
@@ -86,10 +86,10 @@ Below is a detailed breakdown of tasks for three developers. We have two Backend
   - After race ends, display final results until next race starts.
   - Include a button to toggle full-screen mode.
   
-- [ ] `/next-race` (Race Drivers):
+- [x] `/next-race` (Race Drivers):
   - Show next upcoming race session and assigned cars.
   - After the current race starts, automatically update to show the following session.
-  - Full-screen mode toggle.
+  - Full-screen mode toggle. // no need for this since f11 exists
   
 - [x] `/race-countdown` (Race Drivers):
   - Show a large, clear countdown timer and current race mode. // No race mode needed
