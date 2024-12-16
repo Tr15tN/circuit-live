@@ -20,7 +20,7 @@ function login(key) {
       return;
     }
 
-    document.cookie = response;
+    document.cookie = JSON.stringify(response);
     switch(response.name) {
       case 'reception':                        
 	window.location.href = 'front-desk';
