@@ -20,7 +20,7 @@ function login(key) {
       return;
     }
 
-    document.cookie = response;
+    document.cookie = JSON.stringify(response);
     switch(response.name) {
       case 'reception':                        
 	window.location.href = 'front-desk';
@@ -29,7 +29,7 @@ function login(key) {
 	window.location.href = 'observer';
 	break;
       case 'safety':
-	window.location.href = 'safety';
+	window.location.href = 'race-control';
 	break;
     }
   });

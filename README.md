@@ -7,9 +7,9 @@ Below is a detailed breakdown of tasks for three developers. We have two Backend
 ## Developer 1 (Backend Focus)
 
 **Environment & Startup**  
-- [ ] Check that environment variables for keys (`receptionist_key`, `observer_key`, `safety_key`) are set before server start; if not, fail with a clear error message.  
+- [x] Check that environment variables for keys (`receptionist_key`, `observer_key`, `safety_key`) are set before server start; if not, fail with a clear error message.  
 - [ ] Implement `npm start` for production mode (10-minute races) and `npm run dev` for development mode (1-minute races).  
-- [ ] Set up a Node.js server with Express and Socket.IO integration.  
+- [x] Set up a Node.js server with Express and Socket.IO integration.  
 - [ ] Implement basic error handling and logging for server operations.
 
 **Data Models & Persistence**  
