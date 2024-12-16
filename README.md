@@ -91,8 +91,8 @@ Below is a detailed breakdown of tasks for three developers. We have two Backend
   - After the current race starts, automatically update to show the following session.
   - Full-screen mode toggle.
   
-- [ ] `/race-countdown` (Race Drivers):
-  - Show a large, clear countdown timer and current race mode.
+- [x] `/race-countdown` (Race Drivers):
+  - Show a large, clear countdown timer and current race mode. // No race mode needed
   - Full-screen mode toggle.
   
 - [x] `/race-flags` (Race Drivers):

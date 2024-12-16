@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown</title>
+    <link rel="stylesheet" href="css/countdown.css">	
+    <link rel="stylesheet" href="css/util/timer.css">
+</head>
+<body>
+    <div class="countdown">
+        <div class="countdown-container">
+            <div class="race-number">Race #1</div>
+            <div class="timer">10:00</div>
+            <button class="glow-on-hover" onclick="startRaceSequence()">start test</button>
+        </div>
+        <div class="countdown-lights">
+            <div class="countdown-light"></div>
+            <div class="countdown-light"></div>
+            <div class="countdown-light"></div>
+            <div class="countdown-light"></div>
+            <div class="countdown-light"></div>
+        </div>
+    </div>
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/countdown/countdown.js"></script>
+</body>
+</html>
