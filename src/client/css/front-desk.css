@@ -91,6 +91,10 @@ body {
     background-color: #ff1a1a;
 }
 
+.upcoming-races {
+    position: relative;
+}
+
 .upcoming-races .edit-button {
     position: absolute;
     top: 10px;

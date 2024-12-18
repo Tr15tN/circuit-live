@@ -22,7 +22,7 @@ function addDriverInput() {
         <input class="input-field" type="number" id="car-number-${driverCount}" name="car-number-${driverCount}" min="1" max="8" placeholder="1-8">
     `;
     driversContainer.appendChild(newDriverInput);
-    populateDriverOptions(); // Update List
+    populateDriverOptions();
 }
 
 function removeDriverInput() {
@@ -30,43 +30,20 @@ function removeDriverInput() {
     if (driversContainer.children.length > 1) {
         driversContainer.removeChild(driversContainer.lastChild);
     }
-    populateDriverOptions(); // Update List
+    populateDriverOptions(); 
 }
 
 function saveSession() {
     const raceTime = document.getElementById('race-time').value;
     const driversContainer = document.getElementById('drivers-container');
-    const driverNames = Array.from(driversContainer.children).map(driverInput => {
+    const driverIds = Array.from(driversContainer.children).map(driverInput => {
         return driverInput.querySelector('select').value;
     });
-
-    // Validate driver names
-    const driverSet = new Set(driverNames);
-    if (driverSet.size !== driverNames.length) {
-        alert('Each driver must be unique.');
-        return;
-    }
 
     const carNumbers = Array.from(driversContainer.children).map(driverInput => {
         const carNumberInput = driverInput.querySelector('input[type="number"]');
         return carNumberInput.value ? parseInt(carNumberInput.value, 10) : null;
     });
-
-    // Validate car numbers
-    const carNumberSet = new Set();
-    for (let num of carNumbers) {
-        if (num !== null) {
-            if (num < 1 || num > 8) {
-                alert('Car numbers must be between 1 and 8.');
-                return;
-            }
-            if (carNumberSet.has(num)) {
-                alert('Car numbers must be unique.');
-                return;
-            }
-            carNumberSet.add(num);
-        }
-    }
 
     const assignedCarNumbers = new Set(carNumbers.filter(num => num !== null));
     const availableCarNumbers = Array.from({ length: 8 }, (_, i) => i + 1).filter(num => !assignedCarNumbers.has(num));
@@ -79,26 +56,34 @@ function saveSession() {
         return num;
     });
 
-    const upcomingRaces = document.querySelector('.upcoming-races');
-    const raceCount = upcomingRaces.querySelectorAll('.race').length + 1;
-    const newRace = document.createElement('div');
-    newRace.className = 'race';
-    newRace.innerHTML = `
-        <div class="race-info">
-            <strong>Race #${raceCount}</strong>
-            <small>${raceTime}</small>
-        </div>
-        ${driverNames.map((name, index) => `
-            <div class="race-details">
-                <div class="car-number">#${finalCarNumbers[index]}</div>
-                <div class="driver-name">${name}</div>
-            </div>
-        `).join('')}
-        <button class="delete-race-button" onclick="deleteRace(this)">Delete</button>
-    `;
-    upcomingRaces.appendChild(newRace);
-
-    document.getElementById('new-session-modal').style.display = 'none';
+    fetch('/api/sessions', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            raceTime,
+            drivers: driverIds.map((id, index) => ({
+                driverId: id,
+                carNumber: finalCarNumbers[index]
+            }))
+        })
+    })
+    .then(response => {
+        if (!response.ok) {
+            return response.json().then(err => { throw new Error(err.error); });
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Session saved:', data);
+        document.getElementById('new-session-modal').style.display = 'none';
+        fetchUpcomingRaces(); 
+    })
+    .catch(error => {
+        console.error('Error saving session:', error);
+        alert('Error: ' + error.message);
+    });
 }
 
 function cancelSession() {
@@ -106,16 +91,24 @@ function cancelSession() {
 }
 
 function populateDriverOptions() {
-    const selectedDrivers = new Set(Array.from(document.querySelectorAll('#drivers-container select')).map(select => select.value));
-    const driverSelects = document.querySelectorAll('#drivers-container select');
-    driverSelects.forEach(select => {
-        const currentSelection = select.value;
-        select.innerHTML = driversList.map(driver => {
-            if (!selectedDrivers.has(driver) || driver === currentSelection) {
-                return `<option value="${driver}">${driver}</option>`;
-            }
-            return '';
-        }).join('');
-        select.value = currentSelection; // Restore the current selection
-    });
+    fetch('/api/drivers')
+        .then(response => response.json())
+        .then(drivers => {
+            const selectedDrivers = new Set(Array.from(document.querySelectorAll('#drivers-container select')).map(select => select.value));
+            const driverSelects = document.querySelectorAll('#drivers-container select');
+            driverSelects.forEach(select => {
+                const currentSelection = select.value;
+                select.innerHTML = drivers.map(driver => {
+                    if (!selectedDrivers.has(driver.name) || driver.name === currentSelection) {
+                        return `<option value="${driver.id}">${driver.name}</option>`;
+                    }
+                    return '';
+                }).join('');
+                select.value = currentSelection; 
+            });
+        })
+        .catch(error => {
+            console.error('Error fetching drivers:', error);
+            alert('Error fetching drivers: ' + error.message);
+        });
 }
