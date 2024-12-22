@@ -48,6 +48,18 @@ const prepareFile = async (url) => {
   const paths = [STATIC_PATH, url];
   const filePath = path.join(...paths);
   const pathTraversal = !filePath.startsWith(STATIC_PATH);
+
+  // Check if the path is a directory
+  try {
+    const stats = await fs.promises.stat(filePath);
+    if (stats.isDirectory()) {
+      throw new Error('Path is a directory');
+    }
+  } catch (err) {
+    console.error(err);
+    return { found: false, ext: 'html', stream: fs.createReadStream(path.join(STATIC_PATH, "404.html")) };
+  }
+
   const exists = await fs.promises.access(filePath).then(...toBool);
   const found = !pathTraversal && exists;
   const streamPath = found ? filePath : path.join(STATIC_PATH, "404.html");

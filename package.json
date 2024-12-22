@@ -12,17 +12,17 @@
   },
   "author": "",
   "license": "ISC",
-  "description": "Below is a detailed breakdown of tasks for three developers. We have two Backend-focused developers (Developer 1 and Developer 2) and one Frontend-focused developer (Developer 3) who will also assist with some backend tasks. This list is based on the full requirements outlined for the racetrack info system.",
+  "description": "Racetrack project",
   "dependencies": {
     "body-parser": "^1.20.3",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
+    "racetrack": "file:",
     "socket.io": "^4.8.1",
     "sqlite3": "^5.0.0",
     "uuid": "^11.0.3"
   },
   "type": "module",
   "main": "src/server/main.js",
-  "devDependencies": {},
   "keywords": []
 }
