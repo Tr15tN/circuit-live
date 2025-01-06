@@ -26,7 +26,7 @@ function login(key) {
 	window.location.href = 'front-desk';
 	break;
       case 'observer':
-	window.location.href = 'observer';
+	window.location.href = 'lap-line-tracker';
 	break;
       case 'safety':
 	window.location.href = 'race-control';
