@@ -20,99 +20,13 @@
             <div class="timer">Time Remaining: <span id="race-timer">10:00</span></div>
         </div>
         <div class="races-container">
-            <div class="race current-race">
-                <div class="race-info">
-                    <strong>Race #1</strong>
-                    <small>Time: 14:00</small>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#1</div>
-                    <div class="driver-name">Driver 1</div>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#2</div>
-                    <div class="driver-name">Driver 2</div>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#3</div>
-                    <div class="driver-name">Driver 3</div>
-                </div>
+            <div id="current-race" class="race current-race">
+                <h2>Current Race</h2>
+                <!-- Current race details will be inserted here -->
             </div>
-            
-            <div class="race next-race">
-                <div class="race-info">
-                    <strong>Race #2</strong>
-                    <small>Time: 14:15</small>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#4</div>
-                    <div class="driver-name">Driver 4</div>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#5</div>
-                    <div class="driver-name">Driver 5</div>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#6</div>
-                    <div class="driver-name">Driver 6</div>
-                </div>
-            </div>
-            
-            <div class="race future-race">
-                <div class="race-info">
-                    <strong>Race #3</strong>
-                    <small>Time: 14:30</small>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#7</div>
-                    <div class="driver-name">Driver 7</div>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#8</div>
-                    <div class="driver-name">Driver 8</div>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#9</div>
-                    <div class="driver-name">Driver 9</div>
-                </div>
-            </div>
-            
-            <div class="race future-race hidden">
-                <div class="race-info">
-                    <strong>Race #4</strong>
-                    <small>Time: 14:45</small>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#10</div>
-                    <div class="driver-name">Driver 10</div>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#11</div>
-                    <div class="driver-name">Driver 11</div>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#12</div>
-                    <div class="driver-name">Driver 12</div>
-                </div>
-            </div>
-            
-            <div class="race future-race hidden">
-                <div class="race-info">
-                    <strong>Race #5</strong>
-                    <small>Time: 15:00</small>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#13</div>
-                    <div class="driver-name">Driver 13</div>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#14</div>
-                    <div class="driver-name">Driver 14</div>
-                </div>
-                <div class="race-details">
-                    <div class="car-number">#15</div>
-                    <div class="driver-name">Driver 15</div>
-                </div>
+            <div id="next-race" class="race next-race">
+                <h2>Next Race</h2>
+                <!-- Next race details will be inserted here -->
             </div>
         </div>
         <button class="glow-on-hover test-button" onclick="testRaceFinished()">Test Race Finished</button>
@@ -120,5 +34,8 @@
     <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
     <script src="/socket.io/socket.io.js"></script>
     <script src="js/next-race/next-race.js"></script>
+    <script>
+        console.log('next-race.js script is running');
+    </script>
 </body>
 </html>
