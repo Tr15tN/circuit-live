@@ -18,7 +18,6 @@ let observer_key = process.env.observer_key || isUndefined("observer_key");
 let safety_key = process.env.safety_key || isUndefined("safety_key");
 if (any_key_undefined) process.exit();
 
-const PORT = 8000;
 const app = express();
 app.use(bodyParser.json());
 app.use('/api', driverRoutes);
@@ -48,18 +47,6 @@ const prepareFile = async (url) => {
   const paths = [STATIC_PATH, url];
   const filePath = path.join(...paths);
   const pathTraversal = !filePath.startsWith(STATIC_PATH);
-
-  // Check if the path is a directory
-  try {
-    const stats = await fs.promises.stat(filePath);
-    if (stats.isDirectory()) {
-      throw new Error('Path is a directory');
-    }
-  } catch (err) {
-    console.error(err);
-    return { found: false, ext: 'html', stream: fs.createReadStream(path.join(STATIC_PATH, "404.html")) };
-  }
-
   const exists = await fs.promises.access(filePath).then(...toBool);
   const found = !pathTraversal && exists;
   const streamPath = found ? filePath : path.join(STATIC_PATH, "404.html");
@@ -71,25 +58,18 @@ const prepareFile = async (url) => {
 const server = http.createServer(app);
 
 app.use(async (req, res) => {
-  let url = req.url;
-  let cookie = (req.headers.cookie !== undefined && JSON.parse(req.headers.cookie)) || undefined;
-  if (url.endsWith(".html")) url = "/404.html";
-  if (!url.includes(".")) {
-    switch (url) {
-      case "/login": url += ".html"; break;
-      case "/leader-board": url += ".html"; break;
-      case "/next-race": url += ".html"; break;
-      case "/race-countdown": url += ".html"; break;
-      case "/race-flags": url += ".html"; break;
-      case "/countdown": url += ".html"; break;
-
-      case "/front-desk": if (isLoggedIn(cookie, "reception")) url += ".html"; break;
-      case "/race-control": if (isLoggedIn(cookie, "safety")) url += ".html"; break;
-      case "/lap-line-tracker": if (isLoggedIn(cookie, "observer")) url += ".html"; break;
+  let session = (req.headers.cookie !== undefined && JSON.parse(req.headers.cookie)) || undefined;
+  if (req.url.endsWith(".html")) url = "/404.html";
+  if (!req.url.includes(".")) {
+    switch (req.url) {
+      case "/front-desk": if (isLoggedIn(session, "reception")) req.url += ".html"; break;
+      case "/race-control": if (isLoggedIn(session, "safety")) req.url += ".html"; break;
+      case "/lap-line-tracker": if (isLoggedIn(session, "observer")) req.url += ".html"; break;
+      default: req.url += ".html"; break
     }
   }
 
-  const file = await prepareFile(url);
+  const file = await prepareFile(req.url);
   const statusCode = file.found ? 200 : 404;
   const mimeType = MIME_TYPES[file.ext] || MIME_TYPES.default;
   res.writeHead(statusCode, { "Content-Type": mimeType });
@@ -97,7 +77,8 @@ app.use(async (req, res) => {
   console.log(`-----\n${req.method} ${req.url} ${statusCode}`);
 });
 
-server.listen(PORT, () => {
+const PORT = 8000;
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running at http://127.0.0.1:${PORT}/`);
 });
 
@@ -114,15 +95,15 @@ io.on("connection", function (socket) {
     switch (key) {
       case receptionist_key:
         sessions.reception.push(id);
-        socket.emit("login response", { name: "reception", id: id });
+        socket.emit("login response", { name: "reception", id });
         break;
       case observer_key:
         sessions.observer.push(id);
-        socket.emit("login response", { name: "observer", id: id });
+        socket.emit("login response", { name: "observer", id });
         break;
       case safety_key:
         sessions.safety.push(id);
-        socket.emit("login response", { name: "safety", id: id });
+        socket.emit("login response", { name: "safety", id });
         break;
       default:
         setTimeout(function () {
@@ -131,7 +112,8 @@ io.on("connection", function (socket) {
     }
   });
   socket.on("logout", function (session) {
-    sessions[session.name].remove(session.id);
+    // delete uuid of session
+    sessions[session.name].splice(sessions[session.name].indexOf(session.id), 1)
   });
 });
 
@@ -140,3 +122,10 @@ io.on('connection', (socket) => {
     io.emit('flag-change', data);
   });
 });
+
+['SIGINT', 'SIGUSR1', 'SIGUSR2', 'uncaughtException', 'SIGTERM'].forEach((eventType) => {
+  process.on(eventType, function() {
+    // TODO save session ids
+    process.exit()
+  })
+})
