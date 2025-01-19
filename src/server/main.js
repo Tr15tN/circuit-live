@@ -13,10 +13,12 @@ dotenv.config();
 
 let any_key_undefined = false;
 function isUndefined(key) { console.log(`${key} not defined`); any_key_undefined = true; }
-let receptionist_key = process.env.receptionist_key || isUndefined("receptionist_key");
-let observer_key = process.env.observer_key || isUndefined("observer_key");
-let safety_key = process.env.safety_key || isUndefined("safety_key");
+const receptionist_key = process.env.receptionist_key || isUndefined("receptionist_key");
+const observer_key = process.env.observer_key || isUndefined("observer_key");
+const safety_key = process.env.safety_key || isUndefined("safety_key");
 if (any_key_undefined) process.exit();
+
+const IN_DEV_MODE = process.env.NODE_ENV == "DEVELOPMENT"
 
 const app = express();
 app.use(bodyParser.json());
@@ -65,7 +67,15 @@ app.use(async (req, res) => {
       case "/front-desk": if (isLoggedIn(session, "reception")) req.url += ".html"; break;
       case "/race-control": if (isLoggedIn(session, "safety")) req.url += ".html"; break;
       case "/lap-line-tracker": if (isLoggedIn(session, "observer")) req.url += ".html"; break;
-      default: req.url += ".html"; break
+	
+      case "/login":
+      case "/leader-board":
+      case "/next-race":
+      case "/race-countdown":
+      case "/race-flags":
+      case "/countdown": req.url += ".html"; break;
+
+      default: req.url = "/404.html"
     }
   }
 
@@ -87,6 +97,19 @@ let sessions = {
   observer: [],
   safety: []
 };
+
+const SESSION_FILE_PATH = './login-uuids'
+function loadLoginSessions() {
+  const json = fs.readFileSync(SESSION_FILE_PATH, 'utf8')
+  if (json) sessions = JSON.parse(json)
+}
+
+loadLoginSessions()
+console.log(sessions)
+
+function saveLoginSessions() {
+  fs.writeFileSync(SESSION_FILE_PATH, JSON.stringify(sessions), 'utf8')
+}
 
 const io = new Server(server);
 io.on("connection", function (socket) {
@@ -124,8 +147,11 @@ io.on('connection', (socket) => {
 });
 
 ['SIGINT', 'SIGUSR1', 'SIGUSR2', 'uncaughtException', 'SIGTERM'].forEach((eventType) => {
-  process.on(eventType, function() {
-    // TODO save session ids
+  process.on(eventType, function(...args) {
+    console.log(...args)
+    console.log(sessions)
+    saveLoginSessions()
+    console.log('-----server closed\n\n\n')
     process.exit()
   })
 })

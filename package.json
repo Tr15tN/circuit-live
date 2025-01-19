@@ -2,9 +2,8 @@
   "name": "racetrack",
   "version": "1.0.0",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node src/server/main.js",
-    "dev": "node src/server/main.js"
+    "dev": "cross-env NODE_ENV=DEVELOPER node src/server/main.js"
   },
   "repository": {
     "type": "git",
