@@ -100,8 +100,12 @@ let sessions = {
 
 const SESSION_FILE_PATH = './login-uuids'
 function loadLoginSessions() {
-  const json = fs.readFileSync(SESSION_FILE_PATH, 'utf8')
-  if (json) sessions = JSON.parse(json)
+  try {
+    const json = fs.readFileSync(SESSION_FILE_PATH, 'utf8')
+    if (json) sessions = JSON.parse(json)
+  } catch (err) {
+    console.log('no previous sessions')
+  }
 }
 
 loadLoginSessions()
