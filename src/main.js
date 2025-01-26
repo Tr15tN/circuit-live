@@ -1,0 +1,178 @@
+import * as fs from "node:fs"
+import * as http from "node:http"
+import * as path from "node:path"
+import { Server } from "socket.io"
+import { v7 as uuidv7 } from 'uuid'
+
+let any_key_undefined = false
+function isUndefined(key) { console.log(`${key} not defined`); any_key_undefined = true; }
+const receptionist_key = process.env.receptionist_key || isUndefined("receptionist_key")
+const observer_key = process.env.observer_key || isUndefined("observer_key")
+const safety_key = process.env.safety_key || isUndefined("safety_key")
+if (any_key_undefined) process.exit()
+
+const RACE_LENGTH_MILLISECONDS = process.env.NODE_ENV == "DEVELOPMENT" ? 60*1000 : 10*60*1000
+const MIME_TYPES = {
+  default: "application/octet-stream",
+  html: "text/html charset=UTF-8",
+  js: "application/javascript",
+  css: "text/css",
+  png: "image/png",
+  jpg: "image/jpg",
+  gif: "image/gif",
+  ico: "image/x-icon",
+  svg: "image/svg+xml",
+}
+
+
+function isLoggedIn(cookie, name) {
+  return cookie !== undefined && cookie.name === name && state.sessions[name].includes(cookie.id)
+}
+
+const prepareFile = async (url) => {
+  const STATIC_PATH = path.join(process.cwd(), "./src/client")
+  const paths = [STATIC_PATH, url]
+  const filePath = path.join(...paths)
+  const pathTraversal = !filePath.startsWith(STATIC_PATH)
+  const exists = await fs.promises.access(filePath).then(() => true, () => false)
+  const found = !pathTraversal && exists
+  const streamPath = found ? filePath : path.join(STATIC_PATH, "404.html")
+  const ext = path.extname(streamPath).substring(1).toLowerCase()
+  const stream = fs.createReadStream(streamPath)
+  return { found, ext, stream }
+}
+
+
+const PORT = 8000
+const URL = `0.0.0.0`
+const server = http.createServer(
+  async (req, res) => {
+    let session = (req.headers.cookie !== undefined && JSON.parse(req.headers.cookie)) || undefined
+    if (req.url.endsWith(".html")) url = "/404.html"
+    if (!req.url.includes(".")) {
+      switch (req.url) {
+	case "/front-desk": if (isLoggedIn(session, "reception")) req.url += ".html"; break
+	case "/race-control": if (isLoggedIn(session, "safety")) req.url += ".html"; break
+	case "/lap-line-tracker": if (isLoggedIn(session, "observer")) req.url += ".html"; break
+
+	case "/login":
+	case "/leader-board":
+	case "/next-race":
+	case "/race-countdown":
+	case "/race-flags":
+	case "/flag-display":
+	case "/countdown": req.url += ".html"; break
+
+	default: req.url = "/404.html"
+      }
+    }
+
+    const file = await prepareFile(req.url)
+    const statusCode = file.found ? 200 : 404
+    const mimeType = MIME_TYPES[file.ext] || MIME_TYPES.default
+    res.writeHead(statusCode, { "Content-Type": mimeType })
+    file.stream.pipe(res)
+    console.log(`-----\n${req.method} ${req.url} ${statusCode}`)
+  }
+).listen(PORT, URL, () => {
+  console.log(`Server running at http://${URL}:${PORT}/`)
+})
+
+const io = new Server(server)
+let state = {
+  sessions: {
+  reception: [],
+  observer: [],
+  safety: []
+  },
+  currentRace: undefined
+}
+
+const SERVER_STATE_PATH = './server-state.json'
+function loadState() {
+  try {
+    const json = fs.readFileSync(SERVER_STATE_PATH, 'utf8')
+    if (json) state = JSON.parse(json)
+  } catch (err) {}
+}
+
+loadState()
+
+function saveState() {
+  fs.writeFileSync(SERVER_STATE_PATH, JSON.stringify(state), 'utf8')
+}
+
+const RaceMode = {
+  SAFE: 0,
+  HAZARD: 1,
+  DANGER: 2,
+  FINISH: 3,
+}
+
+function endRace() {
+  console.log('race ended')
+  state.currentRace.mode = RaceMode.DANGER
+  io.emit('race-update', state.currentRace)
+}
+
+io.on("connection", function (socket) {
+  socket.emit('race-update', state.currentRace)
+
+  socket.on("login", function (key) {
+    let id = uuidv7()
+    let name = ""
+    switch (key) {
+      default: // invalid key
+        setTimeout(function() {
+          socket.emit("login response", {})
+      }, 500); return
+      case receptionist_key: name = 'reception'; break
+      case observer_key: name = 'observer'; break
+      case safety_key: name = 'safety'; break
+    }
+
+    state.sessions[name].push(id)
+    socket.emit('login response', { name, id })
+  })
+  socket.on("logout", function (session) {
+    state.sessions[session.name].splice(state.sessions[session.name].indexOf(session.id), 1)
+  })
+
+  socket.on('race-mode-change', function(mode){
+    state.currentRace.mode = mode
+    io.emit('race-update', state.currentRace)
+  })
+
+  socket.on('race-start', function(){
+    console.log(state.currentRace)
+    if (state.currentRace !== undefined && state.currentRace.mode !== RaceMode.DANGER) return
+    state.currentRace = {
+      end: Date.now() + RACE_LENGTH_MILLISECONDS,
+      start: Date.now(),
+      mode: RaceMode.SAFE
+    }
+    io.emit('race-update', state.currentRace)
+  })
+  socket.on('race-end', function(){
+    endRace()
+  })
+})
+
+
+setInterval(function() { // main loop
+  if (state.currentRace === undefined) return
+  if (state.currentRace.mode == RaceMode.FINISH) return
+  if (state.currentRace.mode == RaceMode.DANGER) return
+  if (Date.now() > state.currentRace.end) { endRace() }
+  io.emit('timer-update', state.currentRace.end)
+}, 10)
+
+const signals = ['SIGINT', 'SIGUSR1', 'SIGUSR2', 'uncaughtException', 'SIGTERM']
+signals.forEach((eventType) => {
+  process.on(eventType, function(...args) {
+    console.log(...args)
+    saveState()
+    console.log('-----server closed\n\n\n')
+    process.exit()
+  })
+})

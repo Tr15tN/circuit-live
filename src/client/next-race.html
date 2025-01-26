@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="/img/racetrack.ico">
@@ -9,33 +9,141 @@
     <link rel="stylesheet" href="css/util/race-info.css">
     <link rel="stylesheet" href="css/util/timer.css">
     <link rel="stylesheet" href="css/util/glow-on-hover.css">  <!-- Remove after testing -->
-</head>
-<body>
+  </head>
+  <body>
     <div class="background-container"></div>
     <div class="content-container">
-        <div id="proceed-message" class="proceed-message hidden">
-            Racers please proceed to the paddock
-        </div>
-        <div class="timer-container">
-            <div class="timer">Time Remaining: <span id="race-timer">10:00</span></div>
-        </div>
-        <div class="races-container">
-            <div id="current-race" class="race current-race">
-                <h2>Current Race</h2>
-                <!-- Current race details will be inserted here -->
-            </div>
-            <div id="next-race" class="race next-race">
-                <h2>Next Race</h2>
-                <!-- Next race details will be inserted here -->
-            </div>
-        </div>
-        <button class="glow-on-hover test-button" onclick="testRaceFinished()">Test Race Finished</button>
+      <div id="proceed-message" class="proceed-message hidden">
+	Racers please proceed to the paddock
+      </div>
+      <div class="timer-container">
+	<div class="timer">Time Remaining: <span id="race-timer">10:00</span></div>
+      </div>
+      <div class="races-container">
+	<div id="current-race" class="race current-race">
+	  <h2>Current Race</h2>
+	  <!-- Current race details will be inserted here -->
+	</div>
+	<div id="next-race" class="race next-race">
+	  <h2>Next Race</h2>
+	  <!-- Next race details will be inserted here -->
+	</div>
+      </div>
+      <button class="glow-on-hover test-button" onclick="testRaceFinished()">Test Race Finished</button>
     </div>
-    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
     <script src="/socket.io/socket.io.js"></script>
-    <script src="js/next-race/next-race.js"></script>
     <script>
-        console.log('next-race.js script is running');
+
+      const socket = io();
+
+      document.addEventListener('DOMContentLoaded', () => {
+	console.log('next-race.js loaded');
+	socket.on('timer-update', (time) => {
+	  document.getElementById('race-timer').textContent = time;
+	});
+	socket.on('race-finished', nextRace);
+
+	fetchSessions();
+      });
+
+      function fetchSessions() {
+	fetch('/api/sessions')
+	  .then(response => response.json())
+	  .then(sessions => {
+	    const now = new Date();
+	    const currentHours = now.getHours();
+	    const currentMinutes = now.getMinutes();
+	    const nowInMinutes = currentHours * 60 + currentMinutes;
+
+	    const sortedSessions = sessions.sort((a, b) => {
+	      const [aHours, aMinutes] = a.race_time.split(':').map(Number);
+	      const [bHours, bMinutes] = b.race_time.split(':').map(Number);
+	      return aHours * 60 + aMinutes - (bHours * 60 + bMinutes);
+	    });
+
+	    const upcomingRaces = sortedSessions.filter(session => {
+	      const [raceHours, raceMinutes] = session.race_time.split(':').map(Number);
+	      const raceTimeInMinutes = raceHours * 60 + raceMinutes;
+	      return raceTimeInMinutes >= nowInMinutes;
+	    });
+
+	    displayRaces(upcomingRaces);
+	  })
+	  .catch(error => {
+	    console.error('Error fetching sessions:', error);
+	  });
+      }
+
+      function displayRaces(races) {
+	const racesContainer = document.querySelector('.races-container');
+	racesContainer.innerHTML = ''; // Clear existing content
+
+	races.forEach((race, index) => {
+	  const raceElement = document.createElement('div');
+	  if (index === 0) {
+	    raceElement.className = 'race current-race';
+	  } else if (index === 1) {
+	    raceElement.className = 'race next-race';
+	  } else {
+	    raceElement.className = 'race future-race';
+	  }
+
+	  const drivers = race.drivers || []; // Ensure drivers is an array
+	  raceElement.innerHTML = `
+	    <div class="race-info">
+		<strong>Race #${race.id}</strong>
+		<small>${race.race_time}</small>
+	    </div>
+	    ${drivers.map(driver => `
+		<div class="race-details">
+		    <div class="car-number">#${driver.car_number}</div>
+		    <div class="driver-name">${driver.driver_name}</div>
+		</div>
+	    `).join('')}
+	`;
+	  racesContainer.appendChild(raceElement);
+	});
+      }
+
+      function nextRace() {
+	const proceedMessage = document.getElementById('proceed-message');
+	proceedMessage.classList.remove('hidden');
+	proceedMessage.classList.add('visible');
+	const currentRace = document.querySelector('.current-race');
+	const nextRace = document.querySelector('.next-race');
+	const futureRace = document.querySelector('.future-race');
+	const futureRaces = document.querySelectorAll('.future-race.hidden');
+
+	currentRace.classList.add('removing');
+	nextRace.classList.add('promoting');
+
+	setTimeout(() => {
+	  currentRace.remove();
+	  nextRace.classList.remove('next-race', 'promoting');
+	  nextRace.classList.add('current-race');
+	  futureRace.classList.remove('future-race', 'promoting');
+	  futureRace.classList.add('next-race');
+
+	  if (futureRaces.length > 0) {
+	    const nextFutureRace = futureRaces[0];
+	    nextFutureRace.classList.remove('hidden');
+	    nextFutureRace.classList.add('next-race');
+	  }
+	}, 0); 
+
+	// proceed message
+	setTimeout(() => {
+	  proceedMessage.classList.remove('visible');
+	  setTimeout(() => {
+	    proceedMessage.classList.add('hidden');
+	  }, 5000);
+	}, 60000); // 60 seconds
+      }
+
+      // Test
+      function testRaceFinished() {
+	nextRace();
+      }
     </script>
-</body>
+  </body>
 </html>

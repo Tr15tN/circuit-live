@@ -2,8 +2,8 @@
   "name": "racetrack",
   "version": "1.0.0",
   "scripts": {
-    "start": "node src/server/main.js",
-    "dev": "cross-env NODE_ENV=DEVELOPER node src/server/main.js"
+    "start": "node src/main.js",
+    "dev": "cross-env NODE_ENV=DEVELOPMENT node src/main.js"
   },
   "repository": {
     "type": "git",
@@ -13,12 +13,8 @@
   "license": "ISC",
   "description": "Racetrack project",
   "dependencies": {
-    "body-parser": "^1.20.3",
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "racetrack": "file:",
+    "cross-env": "^7.0.3",
     "socket.io": "^4.8.1",
-    "sqlite3": "^5.0.0",
     "uuid": "^11.0.3"
   },
   "type": "module",
