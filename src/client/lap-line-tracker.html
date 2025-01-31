@@ -32,34 +32,46 @@
 	  <h2>Lap Line Tracker</h2>
 	</div>
 	<div class="action-buttons">
-	  <button class="big-button glow-on-hover">#1</button>
-	  <button class="big-button glow-on-hover">#2</button>
-	  <button class="big-button glow-on-hover">#3</button>
-	  <button class="big-button glow-on-hover">#4</button>
-	  <button class="big-button glow-on-hover">#5</button>
-	  <button class="big-button glow-on-hover">#6</button>
-	  <button class="big-button glow-on-hover">#7</button>
-	  <button class="big-button glow-on-hover">#8</button>
+	  <button class="big-button glow-on-hover" onclick="recordLapTime(1)">#1</button>
+	  <button class="big-button glow-on-hover" onclick="recordLapTime(2)">#2</button>
+	  <button class="big-button glow-on-hover" onclick="recordLapTime(3)">#3</button>
+	  <button class="big-button glow-on-hover" onclick="recordLapTime(4)">#4</button>
+	  <button class="big-button glow-on-hover" onclick="recordLapTime(5)">#5</button>
+	  <button class="big-button glow-on-hover" onclick="recordLapTime(6)">#6</button>
+	  <button class="big-button glow-on-hover" onclick="recordLapTime(7)">#7</button>
+	  <button class="big-button glow-on-hover" onclick="recordLapTime(8)">#8</button>
 	</div>
       </div>
     </div>
     <script src="socket.io/socket.io.js"></script>
     <script src="js/logout.js"></script>
     <script>
+      const socket = io();
+      let raceStartTime = Date.now(); // We'll use this to calculate lap times
 
       document.addEventListener('DOMContentLoaded', function() {
 	console.log('Lap Line Tracker loaded');
-
-	document.getElementById('saveLapLineButton').addEventListener('click', function() {
-	  saveLapLine(carNumber);
-	});
-
-	function saveLapLine(carNumber) {
-	  const socket = io();
-	  socket.emit('saveLapLine', carNumber);
-	  console.log('Lap Line Tracker saved for car number: ' + carNumber);
-	}
       });
+
+      function recordLapTime(carNumber) {
+	const currentTime = Date.now();
+	const lapTimeMs = currentTime - raceStartTime;
+	
+	// Format lap time as mm:ss.SSS
+	const minutes = Math.floor(lapTimeMs / 60000);
+	const seconds = Math.floor((lapTimeMs % 60000) / 1000);
+	const milliseconds = lapTimeMs % 1000;
+	
+	const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}.${milliseconds.toString().padStart(3, '0')}`;
+	
+	// Emit the lap time to the server
+	socket.emit('lap-time-update', {
+	  carNumber: carNumber,
+	  lapTime: formattedTime
+	});
+	
+	console.log(`Car #${carNumber} lap time: ${formattedTime}`);
+      }
     </script>
   </body>
 </html>
