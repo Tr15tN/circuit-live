@@ -50,10 +50,10 @@
 	<h2>Race Control</h2>
 	<div class="race-control-buttons">
 	  <div>
-	    <button class="small-button glow-on-hover" onclick="startRace()">Start Race</button>
+	    <button id="start-race" class="small-button glow-on-hover" onclick="startRace()">Start Race</button>
 	  </div>
 	  <div>
-	    <button class="small-button glow-on-hover" onclick="endRace()">End Race</button>
+	    <button id="end-race" class="small-button glow-on-hover" onclick="endRace()">End Race</button>
 	  </div>
 	  <div class="flag-control">
 	    <h2>Flag Control</h2>
@@ -74,12 +74,35 @@
     </div>
     <script src="socket.io/socket.io.js"></script>
     <script>
+
+		document.addEventListener('DOMContentLoaded', () => {
+			raceModeButton(false);
+			startRaceButton(false); // Need to check if race is running, temporary atm
+		});
       const RaceMode = {
 	SAFE: 0,
 	HAZARD: 1,
 	DANGER: 2,
 	FINISH: 3,
       }
+
+	  // Praegu las olla. Teen need pmst yheks functioniks. siis säästab space. 
+      function raceModeButton(enabled) {
+		const button = document.querySelectorAll('.flag-control-buttons button');
+		button.forEach(button => {
+			button.disabled = !enabled;
+		});
+      }
+
+	  function startRaceButton(enabled) {
+		const button = document.getElementById('start-race');
+		button.disabled = !enabled;
+	  }
+
+	  function endRaceButton(enabled) {
+		const button = document.getElementById('end-race');
+		button.disabled = !enabled;
+	  }
 
       function updateRaces() {
 	fetch('/api/sessions')
@@ -167,12 +190,20 @@
 	    race.mode === RaceMode.DANGER) raceTimeElement.textContent = '00:00'
       })
 
+
+	  // Siia võiks addida mingi chekci, et kas kõik teised lehekyljed said selle commandi ja siis alustada. Aga see pohh tegelt. 
       function startRace() {
 	socket.emit('race-start')
+	raceModeButton(true);
+	startRaceButton(false);
+	endRaceButton(true);
       }
 
       function endRace() {
 	socket.emit('race-end')
+	raceModeButton(false);
+	startRaceButton(true);
+	endRaceButton(false);
       }
     </script>
     <script src="js/logout.js"></script>

@@ -40,7 +40,7 @@
     background: transparent;
 }
 
-.glow-on-hover:hover:before {
+.glow-on-hover:not(:disabled):hover:before {
     opacity: 1;
 }
 
