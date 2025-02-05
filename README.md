@@ -1,5 +1,5 @@
 <a name="top"></a>
-[![RaceTrack Manager](src\client\img\racetrack_banner.jpg)](https://example.com/RaceTrackManager)
+[![RaceTrack Manager](src\client\img\racetrack_banner.jpg)](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
 [![Node.js](https://img.shields.io/badge/Node.js-v14.0+-green)](https://nodejs.org/)
 [![socket.io](https://img.shields.io/badge/socket.io-4.x-blue)](https://socket.io/)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
