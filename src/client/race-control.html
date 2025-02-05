@@ -163,7 +163,7 @@
 		<strong>
 		${containerId === 'current-race' ? 'Current Race' : 'Next Race'} ${race.finished ? '(finished)' : ''}
 		</strong>
-		<small>${new Date(race.start)}</small>
+		<small>${race.start}</small>
 		</div>
 		${race.drivers.map(driver => `
 		    <div class="race-details">

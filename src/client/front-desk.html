@@ -47,7 +47,7 @@
       <div class="modal-content">
 	<h2>New Session</h2>
 	<label for="race-time">Race Time:</label>
-	<input class="input-field" type="datetime-local" id="race-time" name="race-time">
+	<input class="input-field" type="time" id="race-time" name="race-time">
 	<div id="drivers-container">
 	  <div class="driver-input">
 	    <label for="driver-name-1">Driver Name:</label>
@@ -170,10 +170,16 @@ function removeDriver(index) { const driver = driversList[index]
       }
 
       function saveSession() {
-	let error = ""
-	const raceTime = new Date(document.getElementById('race-time').value).valueOf()
-	if (isNaN(raceTime)) error += 'Invalid date.\n'
-	else if (raceTime < Date.now()) error += 'Date cannot be in the past.\n'
+	let error = "";
+	const raceTimeValue = document.getElementById('race-time').value;
+	if (!raceTimeValue)
+	  error += 'Invalid time.\n';
+
+	if (error !== "") {
+	  alert(error.trim());
+	  return;
+	}
+
 	const driversContainer = document.getElementById('drivers-container')
 	const driverIds = Array.from(driversContainer.children).map(driverInput => {
 	  return driverInput.querySelector('select').value
@@ -208,7 +214,7 @@ function removeDriver(index) { const driver = driversList[index]
 	  return
 	}
 	let race = {
-	  start: raceTime,
+	  start: raceTimeValue,
 	  drivers: driverIds.map((id, index) => ({
 	    name: id,
 	    carNumber: finalCarNumbers[index]
@@ -266,7 +272,7 @@ function removeDriver(index) { const driver = driversList[index]
 	  raceElement.innerHTML = `
 	    <div class="race-info">
 	    <strong>Race #${index+1} ${session.finished ? '(finished)' : ''}</strong>
-	    <small>${new Date(session.start)}</small>
+	    <small>${session.start}</small>
 	    </div>
 	    ${session.drivers.map(driver => `
 		<div class="race-details">

@@ -80,7 +80,7 @@
 	  raceElement.innerHTML = `
 	    <div class="race-info">
 		<strong>Race #${index+1} ${race.finished ? '(finished)' : ''}</strong>
-		<small>${new Date(race.start)}</small>
+		<small>${race.start}</small>
 	    </div>
 	    ${drivers.map(driver => `
 		<div class="race-details">
