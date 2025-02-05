@@ -7,6 +7,7 @@
     <title>Leaderboard</title>
     <link rel="stylesheet" href="css/leaderboard.css">
     <link rel="stylesheet" href="css/util/race-info.css">
+    <link rel="stylesheet" href="css/util/flag.css">
   </head>
   <body>
     <div class="background-container"></div>
@@ -14,6 +15,19 @@
       <div class="container">
         <div class="leaderboard">
           <h2>Leaderboard</h2>
+          
+          <div class="race-status">
+            <div class="timer-box">
+              <div class="timer">00:00</div>
+              <div class="timer-label">Race Time</div>
+            </div>
+            <div class="flag-box">
+              <div class="current-flag">
+                Current Flag: <span id="current-flag">none</span>
+              </div>
+            </div>
+          </div>
+
           <div id="current-race" class="race">
             <div class="race-info">
               <strong>Race #1</strong>

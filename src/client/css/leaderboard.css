@@ -68,3 +68,30 @@ body .race {
     align-items: center;
     justify-content: center;
 }
+
+.race-status {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 20px 0;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.timer-box, .flag-box {
+  text-align: center;
+  padding: 10px;
+}
+
+.timer {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #fff;
+}
+
+.timer-label, .flag-status {
+  font-size: 0.9em;
+  color: #ccc;
+  margin-top: 5px;
+}
