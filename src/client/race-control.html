@@ -50,10 +50,17 @@
 	<h2>Race Control</h2>
 	<div class="race-control-buttons">
 	  <div>
+<<<<<<< HEAD
 	    <button id="start-race" class="small-button glow-on-hover" onclick="startRace()">Start Race</button>
 	  </div>
 	  <div>
 	    <button id="end-race" class="small-button glow-on-hover" onclick="endRace()">End Race</button>
+=======
+	    <button class="small-button glow-on-hover" id='startButton' onclick="startRace()">Start Race</button>
+	  </div>
+	  <div>
+	    <button class="small-button glow-on-hover" id='endButton' onclick="endRace()">End Race</button>
+>>>>>>> e5db564 (yeah)
 	  </div>
 	  <div class="flag-control">
 	    <h2>Flag Control</h2>
@@ -62,10 +69,10 @@
 		Current Flag: <span id="current-flag">NONE</span>
 	      </div>
 	    </div>
-	    <div class="flag-control-buttons">
+	    <div class="flag-control-buttons" id='buttons'>
 	      <button class="small-button glow-on-hover" style="color: #00ff00;" onclick="socket.emit('race-mode-change', RaceMode.SAFE)">Safe</button>
 	      <button class="small-button glow-on-hover" style="color: #ffff00;" onclick="socket.emit('race-mode-change', RaceMode.HAZARD)">Hazard</button>
-	      <button class="small-button glow-on-hover" style="color: #ff0000;" onclick="socket.emit('race-mode-change', RaceMode.DANGER)">Danger</button>
+	      <!--<button class="small-button glow-on-hover" style="color: #ff0000;" onclick="socket.emit('race-mode-change', RaceMode.DANGER)">Danger</button>-->
 	      <button class="small-button glow-on-hover" style="color: #ffffff;" onclick="socket.emit('race-mode-change', RaceMode.FINISH)">Finish</button>
 	    </div>
 	  </div>
@@ -86,84 +93,89 @@
 	FINISH: 3,
       }
 
-	  // Praegu las olla. Teen need pmst yheks functioniks. siis säästab space. 
-      function raceModeButton(enabled) {
-		const button = document.querySelectorAll('.flag-control-buttons button');
-		button.forEach(button => {
-			button.disabled = !enabled;
-		});
-      }
-
-	  function startRaceButton(enabled) {
-		const button = document.getElementById('start-race');
-		button.disabled = !enabled;
-	  }
-
-	  function endRaceButton(enabled) {
-		const button = document.getElementById('end-race');
-		button.disabled = !enabled;
-	  }
-
-      function updateRaces() {
-	fetch('/api/sessions')
-	  .then(response => response.json())
-	  .then(sessions => {
-	    const now = new Date();
-	    const currentHours = now.getHours();
-	    const currentMinutes = now.getMinutes();
-	    console.log('Current time:', now);
-
-	    const sortedSessions = sessions.sort((a, b) => {
-	      const [aHours, aMinutes] = a.race_time.split(':').map(Number);
-	      const [bHours, bMinutes] = b.race_time.split(':').map(Number);
-	      return aHours * 60 + aMinutes - (bHours * 60 + bMinutes);
-	    });
-	    console.log('Sorted sessions:', sortedSessions);
-
-	    let currentRace = null;
-	    let nextRace = null;
-
-	    for (let i = 0; i < sortedSessions.length; i++) {
-	      const [raceHours, raceMinutes] = sortedSessions[i].race_time.split(':').map(Number);
-	      const raceTimeInMinutes = raceHours * 60 + raceMinutes;
-	      const nowInMinutes = currentHours * 60 + currentMinutes;
-
-	      const nextRaceTimeInMinutes = i + 1 < sortedSessions.length 
-		? sortedSessions[i + 1].race_time.split(':').map(Number).reduce((h, m) => h * 60 + m)
-		: null;
-
-	      console.log(`Checking race #${sortedSessions[i].id} at ${sortedSessions[i].race_time}`);
-
-	      if (raceTimeInMinutes <= nowInMinutes && (!nextRaceTimeInMinutes || nextRaceTimeInMinutes > nowInMinutes)) {
-		currentRace = sortedSessions[i];
-		nextRace = sortedSessions[i + 1] || null;
-		console.log('Current race found:', currentRace);
-		console.log('Next race found:', nextRace);
-		break;
-	      }
-	    }
-
-	    displayRace('current-race', currentRace);
-	    displayRace('next-race', nextRace);
-	  })
-	  .catch(error => {
-	    console.error('Error fetching races:', error);
-	    alert('Error fetching races: ' + error.message);
-	  });
-      }
-
+//<<<<<<< HEAD
+//	  // Praegu las olla. Teen need pmst yheks functioniks. siis säästab space. 
+//      function raceModeButton(enabled) {
+//		const button = document.querySelectorAll('.flag-control-buttons button');
+//		button.forEach(button => {
+//			button.disabled = !enabled;
+//		});
+//      }
+//
+//	  function startRaceButton(enabled) {
+//		const button = document.getElementById('start-race');
+//		button.disabled = !enabled;
+//	  }
+//
+//	  function endRaceButton(enabled) {
+//		const button = document.getElementById('end-race');
+//		button.disabled = !enabled;
+//	  }
+//
+//      function updateRaces() {
+//	fetch('/api/sessions')
+//	  .then(response => response.json())
+//	  .then(sessions => {
+//	    const now = new Date();
+//	    const currentHours = now.getHours();
+//	    const currentMinutes = now.getMinutes();
+//	    console.log('Current time:', now);
+//
+//	    const sortedSessions = sessions.sort((a, b) => {
+//	      const [aHours, aMinutes] = a.race_time.split(':').map(Number);
+//	      const [bHours, bMinutes] = b.race_time.split(':').map(Number);
+//	      return aHours * 60 + aMinutes - (bHours * 60 + bMinutes);
+//	    });
+//	    console.log('Sorted sessions:', sortedSessions);
+//
+//	    let currentRace = null;
+//	    let nextRace = null;
+//
+//	    for (let i = 0; i < sortedSessions.length; i++) {
+//	      const [raceHours, raceMinutes] = sortedSessions[i].race_time.split(':').map(Number);
+//	      const raceTimeInMinutes = raceHours * 60 + raceMinutes;
+//	      const nowInMinutes = currentHours * 60 + currentMinutes;
+//
+//	      const nextRaceTimeInMinutes = i + 1 < sortedSessions.length 
+//		? sortedSessions[i + 1].race_time.split(':').map(Number).reduce((h, m) => h * 60 + m)
+//		: null;
+//
+//	      console.log(`Checking race #${sortedSessions[i].id} at ${sortedSessions[i].race_time}`);
+//
+//	      if (raceTimeInMinutes <= nowInMinutes && (!nextRaceTimeInMinutes || nextRaceTimeInMinutes > nowInMinutes)) {
+//		currentRace = sortedSessions[i];
+//		nextRace = sortedSessions[i + 1] || null;
+//		console.log('Current race found:', currentRace);
+//		console.log('Next race found:', nextRace);
+//		break;
+//	      }
+//	    }
+//
+//	    displayRace('current-race', currentRace);
+//	    displayRace('next-race', nextRace);
+//	  })
+//	  .catch(error => {
+//	    console.error('Error fetching races:', error);
+//	    alert('Error fetching races: ' + error.message);
+//	  });
+//      }
+//
+//=======
+//>>>>>>> e5db564 (yeah)
       function displayRace(containerId, race) {
-	const container = document.getElementById(containerId);
+	const container = document.getElementById(containerId).firstElementChild;
 	if (race) {
 	  container.innerHTML = `
 		<div class="race-info">
-		    <strong>Race #${race.id}</strong>
-		    <small>${race.race_time}</small>
+		<strong>
+		${containerId === 'current-race' ? 'Current Race' : 'Next Race'} ${race.finished ? '(finished)' : ''}
+		</strong>
+		<small>${new Date(race.start)}</small>
 		</div>
 		${race.drivers.map(driver => `
 		    <div class="race-details">
-			<div class="car-number">#${driver.car_number}</div>
-			<div class="driver-name">${driver.driver_name}</div>
+			<div class="car-number">#${driver.carNumber}</div>
+			<div class="driver-name">${driver.name}</div>
 		    </div>
 		`).join('')}
 	    `;
@@ -172,9 +184,27 @@
 	}
       }
 
-      updateRaces();
-
       const socket = io()
+      socket.on('race-session-update', function(sessions){
+	document.getElementById('current-race').firstElementChild.innerHTML = ''
+	document.getElementById('next-race').firstElementChild.innerHTML = ''
+	let canStartRace = (sessions.length > 0) && (!sessions[0].running && (!sessions[0].finished) || (sessions[0].finished && sessions.length > 1))
+	startButton.style.display = canStartRace ? '' : 'none'
+	if (sessions.length === 0) return
+	console.log(sessions)
+	let latestRace = sessions[0];
+	if (latestRace.running) {
+	  displayRace('current-race', latestRace);
+	  nextRace = sessions[1] || null;
+	  displayRace('next-race', nextRace);
+	}
+	else if(!latestRace.finished){
+	  displayRace('next-race', latestRace);
+	} else {
+	  displayRace('current-race', latestRace);
+	  displayRace('next-race', sessions[1]);
+	}
+      })
 
       const raceTimeElement = document.getElementById('race-timer')
       socket.on('timer-update', (raceEnd) =>{
@@ -186,8 +216,33 @@
       });
 
       socket.on('race-update', function(race) {
-	if (race.mode === RaceMode.FINISH ||
-	    race.mode === RaceMode.DANGER) raceTimeElement.textContent = '00:00'
+	if (race) displayRace('current-race', race)
+	race = race || {running: false, mode: RaceMode.SAFE}
+	buttons.style.display = ''
+	endButton.style.display = !race.running || race.mode !== RaceMode.FINISH ? 'none' : ''
+	let flag = window['current-flag']
+	switch(race.mode){
+	  case RaceMode.SAFE:
+	    flag.style.background = 'green'
+	    flag.textContent = 'SAFE'
+	    break
+	  case RaceMode.HAZARD:
+	    flag.style.background = 'yellow'
+	    flag.textContent = 'HAZARD'
+	    break
+	  case RaceMode.DANGER:
+	    raceTimeElement.textContent = '00:00'
+	    flag.style.background = 'red'
+	    flag.textContent = 'DANGER'
+	    buttons.style.display = 'none'
+	    break
+	  case RaceMode.FINISH:           
+	    raceTimeElement.textContent = '00:00'
+	    flag.style.background = 'white'
+	    flag.textContent = 'FINISH'
+	    buttons.style.display = 'none'
+	    break
+	}
       })
 
 

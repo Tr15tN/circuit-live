@@ -25,7 +25,6 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding-top: 40%;
 }
 
 .proceed-message {
@@ -35,14 +34,8 @@ body {
     border-radius: 8px;
     font-size: 24px;
     margin-bottom: 20px;
-    opacity: 0;
     transform: translateY(-20px);
     transition: opacity 0.3s, transform 0.3s;
-}
-
-.proceed-message.visible {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .timer-container {

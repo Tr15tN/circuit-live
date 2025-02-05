@@ -81,18 +81,19 @@ const server = http.createServer(
 const io = new Server(server)
 let state = {
   sessions: {
-  reception: [],
-  observer: [],
-  safety: []
+    reception: [],
+    observer: [],
+    safety: []
   },
-  currentRace: undefined
+  raceSessions: [],
+  drivers: []
 }
 
 const SERVER_STATE_PATH = './server-state.json'
 function loadState() {
   try {
     const json = fs.readFileSync(SERVER_STATE_PATH, 'utf8')
-    if (json) state = JSON.parse(json)
+    if (json) state = {...state, ...JSON.parse(json)}// default to empty arrays
   } catch (err) {}
 }
 
@@ -110,13 +111,16 @@ const RaceMode = {
 }
 
 function endRace() {
-  console.log('race ended')
-  state.currentRace.mode = RaceMode.DANGER
-  io.emit('race-update', state.currentRace)
+  state.raceSessions[0].running = false
+  state.raceSessions[0].mode = RaceMode.DANGER
+  state.raceSessions[0].finished = true
+  io.emit('race-update', state.raceSessions[0])
 }
 
 io.on("connection", function (socket) {
-  socket.emit('race-update', state.currentRace)
+  socket.emit('race-update', state.raceSessions[0])
+  socket.emit('race-session-update', state.raceSessions)
+  socket.emit('driver-update', state.drivers)
 
   socket.on("login", function (key) {
     let id = uuidv7()
@@ -138,20 +142,52 @@ io.on("connection", function (socket) {
     state.sessions[session.name].splice(state.sessions[session.name].indexOf(session.id), 1)
   })
 
+  //socket.on('disconnect', function() {
+  //  let cookie = socket.handshake.headers.cookie
+  //  if (!cookie) return
+
+  //  let session = JSON.parse(cookie)
+  //  if (!state.sessions[session.name]) return
+  //  state.sessions[session.name].splice(state.sessions[session.name].indexOf(session.id), 1)
+  //})
+
   socket.on('race-mode-change', function(mode){
-    state.currentRace.mode = mode
-    io.emit('race-update', state.currentRace)
+    if (!state.raceSessions[0]) return
+    state.raceSessions[0].mode = mode
+    io.emit('race-update', state.raceSessions[0])
+  })
+
+  socket.on('driver-update', function(drivers){
+    state.drivers = drivers
+    io.emit('driver-update', state.drivers)
+  })
+
+  socket.on('add-race', function(race){
+    console.log(race)
+    state.raceSessions.push(race)
+    io.emit('race-session-update', state.raceSessions)
+  })
+  socket.on('delete-race', function(index){
+    state.raceSessions.splice(index,1)
+    io.emit('race-session-update', state.raceSessions)
   })
 
   socket.on('race-start', function(){
-    console.log(state.currentRace)
-    if (state.currentRace !== undefined && state.currentRace.mode !== RaceMode.DANGER) return
-    state.currentRace = {
+    if (state.raceSessions.length === 0) return
+    if (state.raceSessions[0] && state.raceSessions[0].running) return
+    if (state.raceSessions[0].finished) {
+      if (state.raceSessions.length === 1) return
+      state.raceSessions.shift()
+    }
+    state.raceSessions[0] = {
+      drivers: state.raceSessions[0].drivers,
       end: Date.now() + RACE_LENGTH_MILLISECONDS,
       start: Date.now(),
-      mode: RaceMode.SAFE
+      mode: RaceMode.SAFE,
+      running: true
     }
-    io.emit('race-update', state.currentRace)
+    io.emit('race-update', state.raceSessions[0])
+    io.emit('race-session-update', state.raceSessions)
   })
   socket.on('race-end', function(){
     endRace()
@@ -160,11 +196,14 @@ io.on("connection", function (socket) {
 
 
 setInterval(function() { // main loop
-  if (state.currentRace === undefined) return
-  if (state.currentRace.mode == RaceMode.FINISH) return
-  if (state.currentRace.mode == RaceMode.DANGER) return
-  if (Date.now() > state.currentRace.end) { endRace() }
-  io.emit('timer-update', state.currentRace.end)
+  if (state.raceSessions.length === 0) return
+  if (state.raceSessions[0].mode == RaceMode.FINISH) return
+  if (state.raceSessions[0].mode == RaceMode.DANGER) return
+  if (Date.now() > state.raceSessions[0].end) {
+    state.raceSessions[0].mode = RaceMode.FINISH
+    io.emit('race-update', state.raceSessions[0])
+  }
+  io.emit('timer-update', state.raceSessions[0].end)
 }, 10)
 
 const signals = ['SIGINT', 'SIGUSR1', 'SIGUSR2', 'uncaughtException', 'SIGTERM']

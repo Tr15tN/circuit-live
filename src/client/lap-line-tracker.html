@@ -31,16 +31,7 @@
 	<div class="lap-line-text">
 	  <h2>Lap Line Tracker</h2>
 	</div>
-	<div class="action-buttons">
-	  <button class="big-button glow-on-hover" onclick="recordLapTime(1)">#1</button>
-	  <button class="big-button glow-on-hover" onclick="recordLapTime(2)">#2</button>
-	  <button class="big-button glow-on-hover" onclick="recordLapTime(3)">#3</button>
-	  <button class="big-button glow-on-hover" onclick="recordLapTime(4)">#4</button>
-	  <button class="big-button glow-on-hover" onclick="recordLapTime(5)">#5</button>
-	  <button class="big-button glow-on-hover" onclick="recordLapTime(6)">#6</button>
-	  <button class="big-button glow-on-hover" onclick="recordLapTime(7)">#7</button>
-	  <button class="big-button glow-on-hover" onclick="recordLapTime(8)">#8</button>
-	</div>
+	<div id="lap_buttons"></div>
       </div>
     </div>
     <script src="socket.io/socket.io.js"></script>
@@ -49,28 +40,20 @@
       const socket = io();
       let raceStartTime = Date.now(); // We'll use this to calculate lap times
 
-      document.addEventListener('DOMContentLoaded', function() {
-	console.log('Lap Line Tracker loaded');
-      });
+      const socket = io();
+      socket.on('race-update', function(race){
+	console.log(race)
+	lap_buttons.innerHTML = ''
+	console.log(lap_buttons)
+	if (!race.running) return
+	lap_buttons.innerHTML = race.drivers.map((driver, i) => {
+	  return `<button class="big-button glow-on-hover" onclick="saveLapLine(${driver.carNumber})">#${driver.carNumber}</button>`
+	}).join('')
+	console.log(lap_buttons.innerHTML)
+      })
 
-      function recordLapTime(carNumber) {
-	const currentTime = Date.now();
-	const lapTimeMs = currentTime - raceStartTime;
-	
-	// Format lap time as mm:ss.SSS
-	const minutes = Math.floor(lapTimeMs / 60000);
-	const seconds = Math.floor((lapTimeMs % 60000) / 1000);
-	const milliseconds = lapTimeMs % 1000;
-	
-	const formattedTime = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}.${milliseconds.toString().padStart(3, '0')}`;
-	
-	// Emit the lap time to the server
-	socket.emit('lap-time-update', {
-	  carNumber: carNumber,
-	  lapTime: formattedTime
-	});
-	
-	console.log(`Car #${carNumber} lap time: ${formattedTime}`);
+      function saveLapLine(carNumber) {
+	socket.emit('lap-line', carNumber);
       }
     </script>
   </body>
