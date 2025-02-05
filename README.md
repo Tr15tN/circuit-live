@@ -41,7 +41,7 @@ RaceTrack Manager is designed to streamline the organization and execution of ra
 To set up and run RaceTrack Manager locally, follow these steps:
 
 ### 1. Clone the repository
-git clone https://github.com/YourUsername/RaceTrackManager.git
+git clone https://gitea.kood.tech/eriktobiasloo/racetrack
 
 ### 2. Navigate to the project directory
 cd racetrack
