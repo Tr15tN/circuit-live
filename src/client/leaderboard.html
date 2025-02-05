@@ -14,7 +14,7 @@
       <div class="container">
         <div class="leaderboard">
           <h2>Leaderboard</h2>
-          <div id="current-race" class="race">
+          <div id="currentRace" class="race">
             <div class="race-info">
               <strong>Race #1</strong>
               <small>12:00 PM</small>
@@ -71,9 +71,22 @@
 	console.log(race.drivers)
 	let drivers = race.drivers.filter(d => d.firstLap !== undefined && d.laps !== undefined && d.laps.length > 0)
 	drivers.sort((a,b) => {
-	  Math.min(a.laps) > Math.min(b.laps)
+	  Math.min(...a.laps) > Math.min(...b.laps)
 	})
-	console.log(drivers)
+
+	function formatTime(stamp){
+	  stamp = new Date(stamp)
+	  const sec = ("0"+stamp.getSeconds()).slice(-2)
+	  const ms = ("00"+stamp.getMilliseconds()).slice(-3)
+	  return `${sec}.${ms}`
+	}
+	currentRace.innerHTML = drivers.map(function(driver){
+            return `<div class="race-details">
+	      <div class="car-number">#${driver.carNumber}</div>
+	      <div class="driver-name">${driver.name}</div>
+	      <div class="lap-time">${formatTime(Math.min(...driver.laps))}</div>
+            </div>`
+	}).join('')
       })
     </script>
   </body>

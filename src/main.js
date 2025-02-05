@@ -173,6 +173,7 @@ io.on("connection", function (socket) {
   })
 
   socket.on('lap-line', function(number, time) {
+    if (state.raceSessions.length === 0) return
     function addLap(driver, time) {
       if (!driver.laps) driver.laps = []
       if (!driver.firstLap) driver.firstLap = time
@@ -181,12 +182,14 @@ io.on("connection", function (socket) {
       }
     }
     console.log(time, number, state.raceSessions[0].drivers)
-    for (let i = state.raceSessions[0].drivers; i < state.raceSessions[0].drivers.length; i++) {
+
+    for (let i = 0; i < state.raceSessions[0].drivers.length; i++) {
       let driver = state.raceSessions[0].drivers[i]
-      console.log(number, driver.carNumber)
       if (driver.carNumber !== number) continue
 
-      addLap(state.racesessions[0].drivers[i], time)
+      addLap(state.raceSessions[0].drivers[i], time)
+
+      console.log(driver)
 
 
     }
