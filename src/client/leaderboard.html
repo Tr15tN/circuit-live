@@ -63,5 +63,18 @@
         </div>
       </div>
     </div>
+
+    <script src="socket.io/socket.io.js"></script>
+    <script>
+      const socket = io()
+      socket.on('race-update', function(race) {
+	console.log(race.drivers)
+	let drivers = race.drivers.filter(d => d.firstLap !== undefined && d.laps !== undefined && d.laps.length > 0)
+	drivers.sort((a,b) => {
+	  Math.min(a.laps) > Math.min(b.laps)
+	})
+	console.log(drivers)
+      })
+    </script>
   </body>
 </html>

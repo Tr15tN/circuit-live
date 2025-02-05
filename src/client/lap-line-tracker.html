@@ -38,9 +38,7 @@
     <script src="js/logout.js"></script>
     <script>
       const socket = io();
-      let raceStartTime = Date.now(); // We'll use this to calculate lap times
 
-      const socket = io();
       socket.on('race-update', function(race){
 	console.log(race)
 	lap_buttons.innerHTML = ''
@@ -53,7 +51,7 @@
       })
 
       function saveLapLine(carNumber) {
-	socket.emit('lap-line', carNumber);
+	socket.emit('lap-line', carNumber, Date.now());
       }
     </script>
   </body>

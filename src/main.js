@@ -172,6 +172,27 @@ io.on("connection", function (socket) {
     io.emit('race-session-update', state.raceSessions)
   })
 
+  socket.on('lap-line', function(number, time) {
+    function addLap(driver, time) {
+      if (!driver.laps) driver.laps = []
+      if (!driver.firstLap) driver.firstLap = time
+      else {
+	driver.laps.push(time-driver.firstLap)
+      }
+    }
+    console.log(time, number, state.raceSessions[0].drivers)
+    for (let i = state.raceSessions[0].drivers; i < state.raceSessions[0].drivers.length; i++) {
+      let driver = state.raceSessions[0].drivers[i]
+      console.log(number, driver.carNumber)
+      if (driver.carNumber !== number) continue
+
+      addLap(state.racesessions[0].drivers[i], time)
+
+
+    }
+    io.emit('race-update', state.raceSessions[0])
+  })
+
   socket.on('race-start', function(){
     if (state.raceSessions.length === 0) return
     if (state.raceSessions[0] && state.raceSessions[0].running) return
