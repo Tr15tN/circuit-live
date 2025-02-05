@@ -268,7 +268,7 @@ function removeDriver(index) { const driver = driversList[index]
 
 	sessions.forEach((session, index) => {
 	  const raceElement = document.createElement('div')
-	  raceElement.className = 'race'
+	  raceElement.className = `race${editMode ? ' edit-mode' : ''}`
 	  raceElement.innerHTML = `
 	    <div class="race-info">
 	    <strong>Race #${index+1} ${session.finished ? '(finished)' : ''}</strong>

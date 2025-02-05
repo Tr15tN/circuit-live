@@ -99,6 +99,7 @@ body {
 
 .race.edit-mode:hover .delete-race-button {
     display: block;
+    z-index: 99;
 }
 
 .delete-race-button:hover {
