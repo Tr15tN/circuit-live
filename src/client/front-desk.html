@@ -47,7 +47,7 @@
       <div class="modal-content">
 	<h2>New Session</h2>
 	<label for="race-time">Race Time:</label>
-	<input class="input-field" type="time" id="race-time" name="race-time">
+	<input class="input-field" type="datetime-local" id="race-time" name="race-time">
 	<div id="drivers-container">
 	  <div class="driver-input">
 	    <label for="driver-name-1">Driver Name:</label>
@@ -171,15 +171,9 @@ function removeDriver(index) { const driver = driversList[index]
 
       function saveSession() {
 	let error = "";
-	const raceTimeValue = document.getElementById('race-time').value;
-	if (!raceTimeValue)
-	  error += 'Invalid time.\n';
-
-	if (error !== "") {
-	  alert(error.trim());
-	  return;
-	}
-
+	const raceTime = new Date(document.getElementById('race-time').value).valueOf()
+	if (isNaN(raceTime)) error += 'Invalid date.\n'
+	else if (raceTime < Date.now()) error += 'Date cannot be in the past.\n'
 	const driversContainer = document.getElementById('drivers-container')
 	const driverIds = Array.from(driversContainer.children).map(driverInput => {
 	  return driverInput.querySelector('select').value
@@ -214,7 +208,7 @@ function removeDriver(index) { const driver = driversList[index]
 	  return
 	}
 	let race = {
-	  start: raceTimeValue,
+	  start: raceTime,
 	  drivers: driverIds.map((id, index) => ({
 	    name: id,
 	    carNumber: finalCarNumbers[index]
@@ -267,12 +261,14 @@ function removeDriver(index) { const driver = driversList[index]
 	racesContainer.innerHTML = ''
 
 	sessions.forEach((session, index) => {
+	  if (session.running) return
+	  if (session.finished) return
 	  const raceElement = document.createElement('div')
 	  raceElement.className = `race${editMode ? ' edit-mode' : ''}`
 	  raceElement.innerHTML = `
 	    <div class="race-info">
-	    <strong>Race #${index+1} ${session.finished ? '(finished)' : ''}</strong>
-	    <small>${session.start}</small>
+	    <!-- <strong>Race #${index+1} ${session.finished ? '(finished)' : ''}</strong> -->
+	    <small>${new Date(session.start).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false })}</small>
 	    </div>
 	    ${session.drivers.map(driver => `
 		<div class="race-details">

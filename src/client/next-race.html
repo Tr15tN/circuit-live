@@ -50,13 +50,15 @@
       });
 
       socket.on('race-session-update', function(sessions){
+	let canStartRace = (sessions.length > 0) && (!sessions[0].running && (!sessions[0].finished) || (sessions[0].finished && sessions.length > 1))
+	proceedMessage.style.display = canStartRace ? '' : 'none'
+	if (sessions[0] && sessions[0].running) sessions.shift()
 	displayRaces(sessions)
-	proceedMessage.style.display = (sessions.length > 1) ? '' : 'none'
       })
 
       socket.on('race-update', function(race) {
 	if (race.mode === RaceMode.FINISH ||
-	  race.mode === RaceMode.DANGER) raceTimeElement.textContent = '00:00:000'
+	  race.mode === RaceMode.DANGER) window['race-timer'].textContent = '00:00:000'
 
 	proceedMessage.style.display = (race.mode === RaceMode.DANGER) ? '' : 'none'
       })
@@ -80,7 +82,7 @@
 	  raceElement.innerHTML = `
 	    <div class="race-info">
 		<strong>Race #${index+1} ${race.finished ? '(finished)' : ''}</strong>
-		<small>${race.start}</small>
+		<small>${new Date(race.start).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false })}</small>
 	    </div>
 	    ${drivers.map(driver => `
 		<div class="race-details">

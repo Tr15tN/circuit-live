@@ -115,6 +115,7 @@ function endRace() {
   state.raceSessions[0].mode = RaceMode.DANGER
   state.raceSessions[0].finished = true
   io.emit('race-update', state.raceSessions[0])
+  io.emit('race-session-update', state.raceSessions)
 }
 
 io.on("connection", function (socket) {
@@ -139,6 +140,10 @@ io.on("connection", function (socket) {
     socket.emit('login response', { name, id })
   })
   socket.on("logout", function (session) {
+    if (!state.sessions[session.name]) {
+      console.log(JSON.stringify(session), 'session not found')
+      return
+    }
     state.sessions[session.name].splice(state.sessions[session.name].indexOf(session.id), 1)
   })
 
@@ -163,8 +168,12 @@ io.on("connection", function (socket) {
   })
 
   socket.on('add-race', function(race){
-    console.log(race)
     state.raceSessions.push(race)
+    state.raceSessions.sort((a,b) => {
+      console.log(a.start > b.start)
+      return a.start - b.start
+    })
+    console.log(state.raceSessions)
     io.emit('race-session-update', state.raceSessions)
   })
   socket.on('delete-race', function(index){
@@ -178,10 +187,10 @@ io.on("connection", function (socket) {
       if (!driver.laps) driver.laps = []
       if (!driver.firstLap) driver.firstLap = time
       else {
-	driver.laps.push(time-driver.firstLap)
+	console.log(driver.laps.at(-1))
+	driver.laps.push(time-(driver.laps.reduce((sum,a)=> sum+a, driver.firstLap)))
       }
     }
-    console.log(time, number, state.raceSessions[0].drivers)
 
     for (let i = 0; i < state.raceSessions[0].drivers.length; i++) {
       let driver = state.raceSessions[0].drivers[i]
