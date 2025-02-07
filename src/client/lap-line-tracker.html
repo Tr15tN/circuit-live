@@ -39,11 +39,17 @@
     <script>
       const socket = io();
 
+      const RaceMode = {
+	SAFE: 0,
+	HAZARD: 1,
+	DANGER: 2,
+	FINISH: 3,
+      }
       socket.on('race-update', function(race){
 	console.log(race)
 	lap_buttons.innerHTML = ''
 	console.log(lap_buttons)
-	if (!race.running) return
+	if (!race.running || race.mode == RaceMode.FINISH) return
 	lap_buttons.className = race.drivers.length > 4 ? 'many-buttons' : '';
 	lap_buttons.innerHTML = race.drivers.map((driver, i) => {
 	  return `<button class="big-button glow-on-hover" onclick="saveLapLine(${driver.carNumber})">#${driver.carNumber}</button>`
