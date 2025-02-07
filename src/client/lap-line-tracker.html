@@ -44,6 +44,7 @@
 	lap_buttons.innerHTML = ''
 	console.log(lap_buttons)
 	if (!race.running) return
+	lap_buttons.className = race.drivers.length > 4 ? 'many-buttons' : '';
 	lap_buttons.innerHTML = race.drivers.map((driver, i) => {
 	  return `<button class="big-button glow-on-hover" onclick="saveLapLine(${driver.carNumber})">#${driver.carNumber}</button>`
 	}).join('')
