@@ -56,12 +56,11 @@ const server = http.createServer(
 	case "/lap-line-tracker": if (isLoggedIn(session, "observer")) req.url += ".html"; break
 
 	case "/login":
-	case "/leaderboard":
+	case "/leader-board":
 	case "/next-race":
 	case "/race-countdown":
 	case "/race-flags":
-	case "/flag-display":
-	case "/countdown": req.url += ".html"; break
+	  req.url += ".html"; break
 
 	default: req.url = "/404.html"
       }
