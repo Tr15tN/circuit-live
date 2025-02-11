@@ -29,19 +29,20 @@ body {
 
 .content-container {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: flex-start;
     padding: 1%;
     z-index: 2;
     position: relative;
     height: 100%;
+    overflow-y: auto;	
 }
 
 .next-race {
-    width: 15%;
+    width: 90%;
     background-color: rgba(26, 26, 26, 0.8);
     padding: 20px;
-    margin-right: 10px;
+    margin-bottom: 20px;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     color: white;
@@ -55,7 +56,6 @@ body {
     align-items: flex-start;
     width: 100%;
     margin-bottom: 20px;
-    padding: 20px;
     border-radius: 8px;
 }
 .current-race {
@@ -73,18 +73,17 @@ body {
     min-width: 200px;
     border-radius: 8px;
     text-align: center;
+    justify-content: center;
 }
 
 
 .race-control {
-    width: 55%;
+    width: 100%;
     background-color: #161616d8;
-    padding: 20px;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     color: white;
     margin: 0 auto;
-    margin-left: 100px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -141,5 +140,6 @@ body {
     font-family: 'Poppins', sans-serif;
     font-weight: 300;
     font-style: normal;
+    padding-bottom: 80px;
 }
 
