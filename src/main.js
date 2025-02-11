@@ -64,7 +64,7 @@ const URL = `0.0.0.0`
 const server = http.createServer(
   async (req, res) => {
     let session = getLoginSession(req)
-    if (req.url.endsWith(".html")) url = "/404.html"
+    if (req.url.endsWith(".html")) req.url = "/404.html"
     if (!req.url.includes(".")) {
       switch (req.url) {
 	case "/front-desk": if (isLoggedIn(session, "reception")) req.url += ".html"; break
