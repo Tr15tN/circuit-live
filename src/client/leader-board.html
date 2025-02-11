@@ -134,12 +134,13 @@
 	      <div class="driver-name">${driver.name}</div>
 	      <div class="lap-time">Fastest lap: ${formatTime(Math.min(...driver.laps))}</div>
 	      <div class="lap-time current-lap-time"></div>
+	      <div class="lap-time">Current lap: ${driver.laps.length+1}</div>
 	    </div>`
 	}).join('')
 
 	drivers.forEach((driver, index) => {
 	  let lapTime = Date.now() - driver.laps.reduce((sum,a)=>sum+a,driver.firstLap)
-	  window[`driver-${index}`].querySelector('.current-lap-time').textContent = 'Current lap: '+formatTime(lapTime)
+	  window[`driver-${index}`].querySelector('.current-lap-time').textContent = 'Current lap time: '+formatTime(lapTime)
 	})
       })
 
