@@ -52,7 +52,7 @@
       socket.on('race-session-update', function(sessions){
 	let canStartRace = (sessions.length > 0) && (!sessions[0].running && (!sessions[0].finished) || (sessions[0].finished && sessions.length > 1))
 	proceedMessage.style.display = canStartRace ? '' : 'none'
-	if (sessions[0] && sessions[0].running) sessions.shift()
+	while (sessions[0] && (sessions[0].running || sessions[0].finished)) sessions.shift()
 	displayRaces(sessions)
       })
 
@@ -67,7 +67,6 @@
 	racesContainer.innerHTML = ''; // Clear existing content
 
 	races.forEach((race, index) => {
-	  if (race.finished) return
 	  const raceElement = document.createElement('div');
 	  if (index === 0) {
 	    raceElement.className = 'race current-race';
@@ -83,8 +82,8 @@
 		<strong>Race #${index+1} ${race.finished ? '(finished)' : ''}</strong>
 		<small>${new Date(race.start).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false })}</small>
 	    </div>
-	    ${drivers.map(driver => `
-		<div class="race-details">
+	    ${drivers.map((driver, index) => `
+		<div class="race-details ">
 		    <div class="car-number">#${driver.carNumber}</div>
 		    <div class="driver-name">${driver.name}</div>
 		</div>
