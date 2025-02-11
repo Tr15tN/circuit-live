@@ -37,7 +37,7 @@
     <script src="socket.io/socket.io.js"></script>
     <script src="js/logout.js"></script>
     <script>
-      const socket = io();
+      const socket = io({ transports: ['websocket'] });
 
       const RaceMode = {
 	SAFE: 0,

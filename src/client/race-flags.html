@@ -20,9 +20,10 @@
       }
 
       // Assuming you have already initialized the socket connection
-      const socket = io();
+      const socket = io({ transports: ['websocket'] });
 
-      socket.on('race-update', ({mode}) => {
+      socket.on('race-update', (race) => {
+	let mode = race.mode || RaceMode.SAFE
 	console.log(mode)
 	const flagDisplay = document.getElementById('current-flag');
 	const body = document.body;

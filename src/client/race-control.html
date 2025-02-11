@@ -104,7 +104,7 @@
       }
 
 
-      const socket = io()
+      const socket = io({ transports: ['websocket'] })
       socket.on('race-session-update', function(sessions){
 	document.getElementById('current-race').firstElementChild.innerHTML = ''
 	document.getElementById('next-race').firstElementChild.innerHTML = ''
@@ -138,7 +138,7 @@
       socket.on('race-update', function(race) {
 	if (race) displayRace('current-race', race)
 	race = race || {running: false, mode: RaceMode.SAFE}
-	buttons.style.display = ''
+	buttons.style.display = race.finished ? 'none' : ''
 	endButton.style.display = !race.running || race.mode !== RaceMode.FINISH ? 'none' : ''
 	let flag = window['current-flag']
 	switch(race.mode){
@@ -154,7 +154,6 @@
 	    raceTimeElement.textContent = '00:00'
 	    flag.style.background = 'red'
 	    flag.textContent = 'DANGER'
-	    buttons.style.display = 'none'
 	    break
 	  case RaceMode.FINISH:           
 	    raceTimeElement.textContent = '00:00'

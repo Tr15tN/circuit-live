@@ -29,7 +29,7 @@
     <script src="socket.io/socket.io.js"></script>
     <script>
 
-      const socket = io();
+      const socket = io({ transports: ['websocket'] });
 
       let inputElement = document.getElementById("login-input") 
       inputElement.addEventListener('keydown', function(event) {
@@ -51,7 +51,7 @@
 	    return;
 	  }
 
-	  document.cookie = JSON.stringify(response);
+	  document.cookie = `session=${JSON.stringify(response)}`
 	  switch(response.name) {
 	    case 'reception':                        
 	      window.location.href = 'front-desk';

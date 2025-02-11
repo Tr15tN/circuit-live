@@ -95,10 +95,11 @@
 	DANGER: 2,
 	FINISH: 3,
       }
-      const socket = io()
+      const socket = io({ transports: ['websocket'] })
 
       let drivers = []
       socket.on('race-update', function(race) {
+	race = race || {mode: RaceMode.SAFE, drivers:[]}
 
 	let flag = window['current-flag']
 	switch(race.mode){

@@ -36,53 +36,69 @@ RaceTrack Manager is designed to streamline the organization and execution of ra
 - **User Authentication:** Secure login for race officials and administrators.
 - **Real-Time Data Updates:** Instantaneous updates via WebSocket communication.
 
+## Testing interface reachability from other networks
+
+Make an account on ```https://ngrok.com/``` and follow the setup guide.
+
 ## Getting Started
 
 To set up and run RaceTrack Manager locally, follow these steps:
 
-### 1. Clone the repository
+Windows:
+```
 git clone https://gitea.kood.tech/eriktobiasloo/racetrack
-
-### 2. Navigate to the project directory
 cd racetrack
-
-### 3. Configure security keys for password creation
- In the CMD write your desired passwords for the following roles:
-   ```
-   set observer_key=YOUR_OBSERVER_PASSWORD
-   set receptionist_key=YOUR_RECEPTIONIST_PASSWORD
-   set safety_key=YOUR_SAFETY_PASSWORD
-   ```
-
- These keys will be used as passwords for various user roles.
-
-### 4. Install dependencies
-```
+set observer_key=YOUR_OBSERVER_PASSWORD
+set receptionist_key=YOUR_RECEPTIONIST_PASSWORD
+set safety_key=YOUR_SAFETY_PASSWORD
 npm install
+npm start
 ```
 
-### 5. Start the server
+Linux:
 ```
+git clone https://gitea.kood.tech/eriktobiasloo/racetrack
+cd racetrack
+export observer_key=YOUR_OBSERVER_PASSWORD
+export receptionist_key=YOUR_RECEPTIONIST_PASSWORD
+export safety_key=YOUR_SAFETY_PASSWORD
+npm install
 npm start
 ```
 
 Ensure you have Node.js (v14 or higher) installed. The server leverages Socket.io for real-time interactions.
 
-### 6. Open the browser and navigate to
+### Open the browser and navigate to
 ```
 http://localhost:XXXX
 ```
 Replace XXXX with the port number you have set in the main.js file. Default is 8000.
 
-### 7. Login with your credentials:
+### Login with your credentials:
 And look around what you can do.
 
 ## Public Screens
 To view the public screens, navigate to the following URLs:
-- **Countdown:** http://localhost:8000/countdown
-- **Leaderboard:** http://localhost:8000/leaderboard
-- **Flag-Display:** http://localhost:8000/flag-display
+- **Countdown:** http://localhost:8000/race-countdown
+
+- **Leaderboard:** http://localhost:8000/leader-board
+Best and current lap times of the latest race.
+
+- **Flag-Display:** http://localhost:8000/race-flags
+
 - **Next-Race:** http://localhost:8000/next-race
+Shows upcoming races, along with a notification for drivers of the next race when the current race ends.
+
+## Private Screens
+Accessed from the login screen by entering the set key.
+- **Safety Official** http://localhost:8000/race-control
+The main control screen. Shows the current (running/finished) and upcoming race. Buttons to start/end/change race mode appear when appropriate.
+
+- **Receptionist** http://localhost:8000/front-desk
+Interface for adding/editing drivers/race sessions.
+
+- **Observer** http://localhost:8000/lap-line-tracker
+Interface for recording car lap times. Controls are only visible during the race.
 
 You can make all of them full screen by pressing F11.
 

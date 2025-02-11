@@ -39,7 +39,7 @@
       }
 
       const proceedMessage = document.getElementById('proceed-message');
-      const socket = io();
+      const socket = io({ transports: ['websocket'] });
       socket.on('timer-update', (raceEnd) => {
 	let timeToFinish = new Date(Math.max(0, raceEnd-Date.now()))
 	const min = ("0"+timeToFinish.getMinutes()).slice(-2)
@@ -57,10 +57,9 @@
       })
 
       socket.on('race-update', function(race) {
-	if (race.mode === RaceMode.FINISH ||
-	  race.mode === RaceMode.DANGER) window['race-timer'].textContent = '00:00:000'
+	if (race.finished) window['race-timer'].textContent = '00:00:000'
 
-	proceedMessage.style.display = (race.mode === RaceMode.DANGER) ? '' : 'none'
+	proceedMessage.style.display = (race.finished) ? '' : 'none'
       })
 
       function displayRaces(races) {

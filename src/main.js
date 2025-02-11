@@ -42,12 +42,28 @@ const prepareFile = async (url) => {
   return { found, ext, stream }
 }
 
+function getLoginSession(req) {
+  if (req.headers.cookie === undefined) return
+  let cookies = req.headers.cookie.split(';')
+  const COOKIE_NAME = 'session='
+  for (let cookie of cookies) {
+    cookie = cookie.trim()
+    if (cookie.startsWith(COOKIE_NAME)) {
+      cookie = cookie.substring(COOKIE_NAME.length)
+      try {
+	return JSON.parse(cookie)
+      } catch {}
+    }
+  }
+  return
+}
+
 
 const PORT = 8000
 const URL = `0.0.0.0`
 const server = http.createServer(
   async (req, res) => {
-    let session = (req.headers.cookie !== undefined && JSON.parse(req.headers.cookie)) || undefined
+    let session = getLoginSession(req)
     if (req.url.endsWith(".html")) url = "/404.html"
     if (!req.url.includes(".")) {
       switch (req.url) {
@@ -77,7 +93,9 @@ const server = http.createServer(
   console.log(`Server running at http://${URL}:${PORT}/`)
 })
 
-const io = new Server(server)
+const io = new Server(server, {
+  transports: ['websocket']
+})
 let state = {
   sessions: {
     reception: [],
@@ -139,6 +157,7 @@ io.on("connection", function (socket) {
     socket.emit('login response', { name, id })
   })
   socket.on("logout", function (session) {
+    if (!session) return
     if (!state.sessions[session.name]) {
       console.log(JSON.stringify(session), 'session not found')
       return
@@ -166,13 +185,17 @@ io.on("connection", function (socket) {
     io.emit('driver-update', state.drivers)
   })
 
+  socket.on('update-race', function(editedRaceIndex, race) {
+    state.raceSessions[editedRaceIndex] = race
+    console.log(race)
+    io.emit('race-session-update', state.raceSessions)
+  })
+
   socket.on('add-race', function(race){
     state.raceSessions.push(race)
     state.raceSessions.sort((a,b) => {
-      console.log(a.start > b.start)
       return a.start - b.start
     })
-    console.log(state.raceSessions)
     io.emit('race-session-update', state.raceSessions)
   })
   socket.on('delete-race', function(index){
@@ -230,7 +253,7 @@ io.on("connection", function (socket) {
 setInterval(function() { // main loop
   if (state.raceSessions.length === 0) return
   if (state.raceSessions[0].mode == RaceMode.FINISH) return
-  if (state.raceSessions[0].mode == RaceMode.DANGER) return
+  if (state.raceSessions[0].finished) return
   if (Date.now() > state.raceSessions[0].end) {
     state.raceSessions[0].mode = RaceMode.FINISH
     io.emit('race-update', state.raceSessions[0])
